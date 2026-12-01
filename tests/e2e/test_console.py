@@ -155,6 +155,8 @@ def test_facture_depuis_une_demande(navigateur, base_url, tmp_path):
     assert cible.stat().st_size > 20000
     # logo + QR + signature : trois images (sans signature, il n'y en a que deux)
     assert cible.read_bytes().count(b"/Subtype /Image") >= 3, "la signature doit être dessinée"
+    assert b"Garantie : 12 mois" in cible.read_bytes(), "la garantie saisie sur la ligne doit figurer"
+    assert b"Garantie constructeur" not in cible.read_bytes()
 
     with page.expect_popup() as wa, page.expect_download():
         panneau.get_by_role("button", name="WhatsApp").click()
@@ -163,6 +165,30 @@ def test_facture_depuis_une_demande(navigateur, base_url, tmp_path):
     assert "glissez-le" in panneau.inner_text()
     _capture(page, "facture-emise-1366.png")
     assert _erreurs_utiles(page) == []
+    ctx.close()
+
+
+def test_facture_sans_garantie_ne_promet_aucune_garantie(navigateur, base_url):
+    # Andry, 01/12/2026 : « les imprimantes avec kit ne sont pas garanties ». La FA-2026-0151
+    # (Canon TS3640, kit inclus) affichait « Garantie constructeur applicable » par defaut.
+    FAUX_ADMIN["factures"].clear()
+    ctx, page = _contexte(navigateur, 1366, 768)
+    _appairer(page, base_url)
+    page.get_by_role("tab", name="Factures").click()
+    page.get_by_role("button", name="Nouvelle facture").click()
+    page.get_by_role("heading", name="Nouvelle facture").wait_for()
+    page.get_by_label("Nom *").fill("Client Essai Kit")  # aucun « garantie » dans les donnees d'essai
+    ligne = page.get_by_role("listitem", name="Ligne 1")
+    ligne.get_by_label("Désignation *").fill("Canon PIXMA TS3640 avec kit")
+    ligne.get_by_label("Prix unitaire (Ar)").fill("490000")
+    with page.expect_download() as apercu:
+        page.get_by_role("button", name="Aperçu PDF").click()
+    octets = Path(apercu.value.path()).read_bytes()
+    if CAPTURES:
+        apercu.value.save_as(str(CAPTURES / "apercu-sans-garantie.pdf"))
+    assert b"arantie" not in octets, "aucune garantie ne doit apparaitre si aucune ligne n'en porte"
+    assert b"preuve d'achat" in octets
+    assert not FAUX_ADMIN["factures"], "l'aperçu ne doit pas émettre de facture"
     ctx.close()
 
 

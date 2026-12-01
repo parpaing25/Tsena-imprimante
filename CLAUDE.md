@@ -39,6 +39,9 @@ pré-rend toutes les routes. `README.md` fait foi pour tout ce qui n'est pas ici
   `tests/e2e/conftest.py`.
 - 🟠 **La facture ne mentionne NI le NIF NI le STAT** (Andry, 01/12/2026, après un plan qui prévoyait
   « NIF et STAT : pas encore attribués »). Bas de page = identité de Tsena + « Montants en ariary ».
+- 🔴 **Les imprimantes avec kit ne sont PAS garanties** (Andry, 01/12/2026). Ni la facture ni le devis
+  proforma ne disent « Garantie constructeur applicable » : la facture ne parle de garantie que si une
+  ligne en porte une, saisie à la main. *La FA-2026-0151 (Canon TS3640, kit inclus) l'affichait.*
 - 🔴 **Signature d'Andry** (case « Signer la facture », cochée par défaut) : le PNG vit sur le serveur
   HORS du site (`<home>/.tsena-secrets/signature.png`, posé par `console_admin.py --poser-signature`
   depuis `~/.oti-secrets/signature-andry-transparente.png`), servi par `admin.php?action=signature` aux

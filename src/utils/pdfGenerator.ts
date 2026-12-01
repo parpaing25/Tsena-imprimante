@@ -410,7 +410,7 @@ export class PDFGenerator {
     const conditions = [
       'Facture proforma valable 30 jours',
       'Installation gratuite à Antananarivo',
-      'Garantie constructeur applicable',
+      // « Garantie constructeur applicable » retiré le 01/12/2026 (Andry) : les imprimantes avec kit ne sont pas garanties
     ];
     this.ink(pdf, [90, 96, 102]);
     pdf.setFont('helvetica', 'normal');

@@ -239,10 +239,12 @@ export class FactureGenerator {
     this.ink(pdf, BRAND);
     pdf.setFont("helvetica", "bold");
     pdf.setFontSize(9);
-    pdf.text("GARANTIE ET LIVRAISON", M, y + 4);
+    // Aucune garantie par défaut (Andry, 01/12/2026 : « les imprimantes avec kit ne sont pas garanties ») :
+    // la facture ne parle de garantie que si une ligne en porte une, saisie à la main.
     const avecGarantie = f.lignes.some((l) => l.garantie);
+    pdf.text(avecGarantie ? "GARANTIE ET LIVRAISON" : "À SAVOIR", M, y + 4);
     const points = [
-      avecGarantie ? "Durée de garantie indiquée sur chaque ligne." : "Garantie constructeur applicable.",
+      ...(avecGarantie ? ["Durée de garantie indiquée sur chaque ligne."] : []),
       "Conservez cette facture : elle sert de preuve d'achat.",
     ];
     if (f.livraison.libelle) points.push(`Livraison : ${f.livraison.libelle}`);

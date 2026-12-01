@@ -93,7 +93,7 @@ export function messageFacture(f: Facture): string {
     "",
     `Voici votre facture ${f.numero} de Tsena Imprimante, d'un montant de ${montant} Ar.`,
   ];
-  if (f.paiement?.statut === "payee") lignes.push("Elle est entièrement réglée. Gardez-la : elle sert de preuve d'achat pour la garantie.");
+  if (f.paiement?.statut === "payee") lignes.push("Elle est entièrement réglée. Gardez-la : elle sert de preuve d'achat.");
   else if (reste > 0) lignes.push(`Reste à payer : ${new Intl.NumberFormat("fr-FR").format(reste).replace(/\s/g, " ")} Ar.`);
   lignes.push("", "Misaotra tompoko !", "Tsena Imprimante - 033 71 063 34");
   return lignes.join("\n");

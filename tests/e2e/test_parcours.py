@@ -203,6 +203,9 @@ def test_devis_pdf_genere(page_mobile, base_url):
     with page_mobile.expect_download(timeout=20000) as dl:
         telecharger.click()
     assert dl.value.suggested_filename.endswith(".pdf")
+    # Andry, 01/12/2026 : les imprimantes avec kit ne sont pas garanties, le devis ne promet rien
+    with open(dl.value.path(), "rb") as fichier:
+        assert b"Garantie constructeur" not in fichier.read()
     assert "MGA MGA" not in dv.inner_text(), "double devise corrigee"
 
 
