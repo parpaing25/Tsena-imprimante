@@ -45,6 +45,11 @@ pré-rend toutes les routes. `README.md` fait foi pour tout ce qui n'est pas ici
   téléphone et installation gratuite à Tana restent. La facture ne parle de garantie que si une ligne en
   porte une, saisie à la main. Seule reste la loi n° 2015-014 citée par les mentions légales (son titre).
   Contrôle : `grep -rli garanti dist --include=*.html` ne doit rendre que `mentions-legales`.
+  **Les photos produit aussi** : les 15 bannières portaient une pastille jaune incrustée « Garantie 1 MOIS »,
+  recouverte dans des fichiers `<uuid>-v2.webp/.png` (nouveau nom : images gardées 30 jours en cache) ; les
+  anciens sont retirés du dépôt ET du serveur (404). Une nouvelle photo produit se REGARDE avant d'entrer.
+  Le bot (`../bot-imprimante`, portier `securite.PROMESSE_GARANTIE`) et l'éditeur du jour
+  (`../publications-30j`, `atelier_tsena.INTERDITS`) refusent eux aussi toute garantie.
   *La FA-2026-0151 (Canon TS3640, kit inclus) affichait « Garantie constructeur applicable ».*
 - 🔴 **Signature d'Andry** (case « Signer la facture », cochée par défaut) : le PNG vit sur le serveur
   HORS du site (`<home>/.tsena-secrets/signature.png`, posé par `console_admin.py --poser-signature`
