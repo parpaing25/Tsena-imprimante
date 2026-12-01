@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { api, ariary, aujourdhuiMada, dateCourte, ErreurAdmin, MODES_PAIEMENT, type BrouillonFacture, type Facture, type Paiement, type ResumeFactures, type StatutPaiement } from "@/lib/admin";
 import { brouillonVide, lireBrouillonGarde, telephoneInternational } from "@/lib/facture";
 import EditeurFacture from "./EditeurFacture";
-import { envoyerWhatsApp, partagerFacture, peutPartagerFichier, telechargerFacture } from "./envoiFacture";
+import { definirSignature, envoyerWhatsApp, partagerFacture, peutPartagerFichier, telechargerFacture } from "./envoiFacture";
 
 function etiquette(f: Facture) {
   if (f.statut === "annulee") return { texte: "Annulée", classe: "bg-destructive/10 text-destructive" };
@@ -58,6 +58,18 @@ const Factures = ({ brouillonExterne, onBrouillonPris }: { brouillonExterne: Bro
   const [aPayer, setAPayer] = useState<Facture | null>(null);
   const [aAnnuler, setAAnnuler] = useState<Facture | null>(null);
   const [partage] = useState(peutPartagerFichier);
+  const [signatureOk, setSignatureOk] = useState(false);
+
+  // Signature d'Andry : lue une fois, gardée en mémoire par envoiFacture (jamais dans le stockage)
+  useEffect(() => {
+    api
+      .signature()
+      .then((r) => {
+        definirSignature(r.image);
+        setSignatureOk(r.image !== null);
+      })
+      .catch(() => setSignatureOk(false));
+  }, []);
 
   const charger = useCallback(async () => {
     try {
@@ -90,6 +102,8 @@ const Factures = ({ brouillonExterne, onBrouillonPris }: { brouillonExterne: Bro
         <h2 className="text-xl font-bold">Nouvelle facture</h2>
         <EditeurFacture
           initial={edition}
+          prochain={resume?.prochain ?? ""}
+          signatureOk={signatureOk}
           onAnnuler={() => setEdition(null)}
           onEmise={(f) => {
             setEdition(null);
@@ -141,7 +155,7 @@ const Factures = ({ brouillonExterne, onBrouillonPris }: { brouillonExterne: Bro
       {!factures && !erreur && <div className="h-32 rounded-lg border bg-card animate-pulse motion-reduce:animate-none" />}
       {factures && factures.length === 0 && (
         <p className="rounded-lg border bg-card px-4 py-8 text-center text-sm text-muted-foreground">
-          Aucune facture pour l'instant. La première émise portera le numéro FA-{aujourdhuiMada().slice(0, 4)}-0001.
+          Aucune facture pour l'instant. La première émise portera le numéro {resume?.prochain ?? "suivant"}.
         </p>
       )}
 

@@ -30,13 +30,21 @@ pré-rend toutes les routes. `README.md` fait foi pour tout ce qui n'est pas ici
 - **Un visiteur n'envoie AUCUNE requête à la console** et ne charge pas son code : le bandeau ne demande
   l'état que si la marque `tsena.admin` existe dans le navigateur. Les visites des navigateurs reconnus ne
   sont pas comptées (`evenement.php`).
-- **Factures** : numérotées par le serveur, sans trou, `FA-AAAA-0001`, sous verrou ; registre en ajout
-  seul (`factures/registre.jsonl`). Une facture émise ne se modifie pas : paiement ou annulation, et le
+- **Factures** : numérotées par le serveur, sans trou, sous verrou ; registre en ajout
+  seul (`factures/registre.jsonl`). 🟠 **2026 part de `FA-2026-0151`** (Andry, 01/12/2026 : « on est
+  déjà décembre », pas de 0001) — `TSENA_ADM_DEPART` dans `_admin.php` ; les autres années partent de 0001.
+  Le prochain numéro est annoncé dans la console avant d'émettre. Une facture émise ne se modifie pas : paiement ou annulation, et le
   numéro reste. **Jamais de facture d'essai en production** (elle prendrait un numéro) : l'émission
   s'essaie dans Docker (`python -m pytest tests/php -q`) et l'écran contre le faux serveur de
   `tests/e2e/conftest.py`.
 - 🟠 **La facture ne mentionne NI le NIF NI le STAT** (Andry, 01/12/2026, après un plan qui prévoyait
   « NIF et STAT : pas encore attribués »). Bas de page = identité de Tsena + « Montants en ariary ».
+- 🔴 **Signature d'Andry** (case « Signer la facture », cochée par défaut) : le PNG vit sur le serveur
+  HORS du site (`<home>/.tsena-secrets/signature.png`, posé par `console_admin.py --poser-signature`
+  depuis `~/.oti-secrets/signature-andry-transparente.png`), servi par `admin.php?action=signature` aux
+  seuls appareils reconnus, gardé en mémoire par la console. **Jamais dans ce dépôt (PUBLIC), ni dans
+  `public/` ou `dist/`.** Pour regarder un PDF signé : `TSENA_SIGNATURE_ESSAI=<png> TSENA_CAPTURES=<dossier hors dépôt>`
+  sur `tests/e2e/test_console.py`.
 - Envoi au client : WhatsApp (PDF téléchargé + discussion ouverte) ou Partager au téléphone. **Pas
   d'envoi par le mail d'o2switch** (une pièce jointe peut s'y perdre en silence, règle du 06/09).
 

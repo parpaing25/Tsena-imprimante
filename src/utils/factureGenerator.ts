@@ -315,7 +315,7 @@ export class FactureGenerator {
   }
 
   /** Règlement (gauche) + cadre du vendeur et QR (droite). */
-  private static reglement(pdf: jsPDF, f: FacturePdf, y: number): number {
+  private static reglement(pdf: jsPDF, f: FacturePdf, y: number, signature: string | null): number {
     const h = 34;
     const colW = (CONTENT_W - 6) / 2;
     const t = totaux(f);
@@ -359,6 +359,19 @@ export class FactureGenerator {
     this.stroke(pdf, BORDER);
     pdf.setLineWidth(0.25);
     pdf.line(sx + 5, y + 27, sx + colW - 34, y + 27);
+    // Signature d'Andry (01/12/2026) : 538 × 338 px, trait bleu sur fond transparent, posée sur le
+    // trait de signature (15 mm de haut). Seulement si la facture est marquée signée ET que l'image a
+    // été lue : une facture sans image reste une facture valable, jamais d'échec pour une image.
+    if (f.signee && signature) {
+      try {
+        const hauteur = 15;
+        const largeur = hauteur * (538 / 338);
+        const place = colW - 34 - 5;
+        pdf.addImage(signature, "PNG", sx + 5 + (place - largeur) / 2, y + 13.5, largeur, hauteur);
+      } catch {
+        /* image illisible : la facture part sans signature, le cadre reste à signer à la main */
+      }
+    }
     try {
       pdf.addImage(QR_DEVIS, "PNG", sx + colW - 27, y + 8, 21, 21);
       this.ink(pdf, MUTED);
@@ -409,7 +422,7 @@ export class FactureGenerator {
     }
   }
 
-  static generer(f: FacturePdf, aujourdhui: string): jsPDF {
+  static generer(f: FacturePdf, aujourdhui: string, signature: string | null = null): jsPDF {
     const apercu = !f.numero;
     const numero = f.numero || "APERÇU";
     const date = "date" in f && f.date ? f.date : aujourdhui;
@@ -432,7 +445,7 @@ export class FactureGenerator {
       pdf.addPage();
       y = 24;
     }
-    this.reglement(pdf, f, y);
+    this.reglement(pdf, f, y, signature);
 
     if (!apercu && "statut" in f && f.statut === "annulee") {
       pdf.setPage(1);

@@ -15,6 +15,7 @@
  *   POST facture_emettre    {facture}         → numero suivant, sans trou
  *   POST facture_paiement   {numero, paiement}
  *   POST facture_annuler    {numero, motif}
+ *   GET  signature                            → signature d'Andry (data: URL) ou null
  *   GET  appareils                            → navigateurs reconnus
  *   POST appareil_retirer   {id}              → oublier un navigateur (celui-ci compris)
  */
@@ -135,6 +136,9 @@ switch ($action) {
         $exiger_post();
         [$fa, $err, $code] = tsena_adm_annuler(tsena_texte($corps['numero'] ?? '', 20), tsena_texte($corps['motif'] ?? '', 200));
         $fa === null ? tsena_repondre($code, ['ok' => false, 'erreur' => $err]) : tsena_repondre(200, ['ok' => true, 'facture' => $fa]);
+
+    case 'signature':
+        tsena_repondre(200, ['ok' => true, 'image' => tsena_adm_signature()]);
 
     case 'appareils':
         tsena_repondre(200, ['ok' => true, 'appareils' => tsena_adm_appareils_publics($appareil)]);

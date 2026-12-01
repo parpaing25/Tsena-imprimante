@@ -107,6 +107,8 @@ export interface ResumeFactures {
   reste_du: number;
   a_relancer: number;
   nombre_total: number;
+  /** numéro que prendra la prochaine facture (2026 part de FA-2026-0151) */
+  prochain: string;
 }
 
 export interface Stats {
@@ -190,6 +192,8 @@ export interface BrouillonFacture {
   date_vente: string;
   notes: string;
   source: string;
+  /** signature d'Andry sur le PDF (01/12/2026) */
+  signee: boolean;
 }
 
 export interface Facture extends BrouillonFacture {
@@ -226,6 +230,7 @@ export const api = {
   emettre: (facture: BrouillonFacture) => appel<{ ok: true; facture: Facture }>("facture_emettre", { corps: { facture } }),
   payer: (numero: string, paiement: Paiement) => appel<{ ok: true; facture: Facture }>("facture_paiement", { corps: { numero, paiement } }),
   annuler: (numero: string, motif: string) => appel<{ ok: true; facture: Facture }>("facture_annuler", { corps: { numero, motif } }),
+  signature: () => appel<{ ok: true; image: string | null }>("signature"),
   appareils: () => appel<{ ok: true; appareils: Appareil[] }>("appareils"),
   retirerAppareil: (id: string) => appel<{ ok: true }>("appareil_retirer", { corps: { id } }),
 };

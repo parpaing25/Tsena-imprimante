@@ -13,8 +13,22 @@ import { FactureGenerator, type FacturePdf } from "@/utils/factureGenerator";
 import { aujourdhuiMada, type Facture } from "@/lib/admin";
 import { lienWhatsAppClient, messageFacture, nomFichierFacture } from "@/lib/facture";
 
+/**
+ * Signature d'Andry (data: URL lue par /api/admin.php?action=signature), gardée en MÉMOIRE seulement :
+ * jamais dans le stockage du navigateur. Posée par Factures.tsx au chargement du volet.
+ */
+let signature: string | null = null;
+
+export function definirSignature(image: string | null) {
+  signature = image;
+}
+
+export function signatureDisponible() {
+  return signature !== null;
+}
+
 export function pdfFacture(f: FacturePdf) {
-  return FactureGenerator.generer(f, aujourdhuiMada());
+  return FactureGenerator.generer(f, aujourdhuiMada(), signature);
 }
 
 export function telechargerFacture(f: Facture) {

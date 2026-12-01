@@ -27,6 +27,12 @@ if (basename((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === '_admin.php') {
 
 const TSENA_ADM_COOKIE = 'tsena_admin';
 const TSENA_ADM_TZ = 'Indian/Antananarivo';
+/**
+ * Premier numero de facture par annee. Andry, 01/12/2026 : « ne commence pas en 0001, on est deja en
+ * decembre » → 2026 part de FA-2026-0151, puis la suite continue sans trou. Une annee absente d'ici
+ * commence a 0001.
+ */
+const TSENA_ADM_DEPART = ['2026' => 151];
 const TSENA_ADM_MODES = [
     'especes' => 'Espèces',
     'mvola' => 'MVola',
@@ -536,7 +542,22 @@ function tsena_adm_normaliser_facture(array $d): array
         'date_vente' => $date_vente,
         'notes' => tsena_texte($d['notes'] ?? '', 500),
         'source' => $source,
+        // Signature d'Andry sur le PDF (01/12/2026) : retenue avec la facture, pour qu'un PDF
+        // retelecharge plus tard soit le meme que celui envoye au client.
+        'signee' => ($d['signee'] ?? false) === true,
     ], ''];
+}
+
+/** Numero que recevra la prochaine facture de l'annee $an (le plus grand + 1, jamais sous le depart). */
+function tsena_adm_prochain_numero(array $factures, string $an): string
+{
+    $max = 0;
+    foreach (array_keys($factures) as $num) {
+        if (preg_match('/^FA-' . $an . '-(\d{4,})$/', (string)$num, $m)) {
+            $max = max($max, (int)$m[1]);
+        }
+    }
+    return sprintf('FA-%s-%04d', $an, max($max + 1, (int)(TSENA_ADM_DEPART[$an] ?? 1)));
 }
 
 /** Emet une facture : numero suivant de l'annee, attribue sous verrou. [facture, erreur]. */
@@ -548,15 +569,8 @@ function tsena_adm_emettre(array $d): array
     }
     return tsena_adm_sous_verrou('factures', function () use ($fa): array {
         $maintenant = tsena_adm_maintenant();
-        $an = $maintenant->format('Y');
-        $max = 0;
-        foreach (array_keys(tsena_adm_factures()) as $num) {
-            if (preg_match('/^FA-' . $an . '-(\d{4,})$/', (string)$num, $m)) {
-                $max = max($max, (int)$m[1]);
-            }
-        }
         $fa = [
-            'numero' => sprintf('FA-%s-%04d', $an, $max + 1),
+            'numero' => tsena_adm_prochain_numero(tsena_adm_factures(), $maintenant->format('Y')),
             'date' => $maintenant->format('Y-m-d'),
             'emise_le' => $maintenant->format('c'),
             'statut' => 'emise',
@@ -618,8 +632,10 @@ function tsena_adm_annuler(string $numero, string $motif): array
 function tsena_adm_resume_factures(): array
 {
     $mois = tsena_adm_maintenant()->format('Y-m');
-    $r = ['mois' => $mois, 'nombre_mois' => 0, 'facture_mois' => 0, 'encaisse_mois' => 0, 'reste_du' => 0, 'a_relancer' => 0, 'nombre_total' => 0];
-    foreach (tsena_adm_factures() as $fa) {
+    $toutes = tsena_adm_factures();
+    $r = ['mois' => $mois, 'nombre_mois' => 0, 'facture_mois' => 0, 'encaisse_mois' => 0, 'reste_du' => 0, 'a_relancer' => 0, 'nombre_total' => 0,
+          'prochain' => tsena_adm_prochain_numero($toutes, tsena_adm_maintenant()->format('Y'))];
+    foreach ($toutes as $fa) {
         if (($fa['statut'] ?? '') === 'annulee') {
             continue;
         }
@@ -637,6 +653,25 @@ function tsena_adm_resume_factures(): array
         }
     }
     return $r;
+}
+
+/**
+ * Signature manuscrite d'Andry (01/12/2026), en data: URL, ou null si elle n'est pas posee.
+ * Rangee HORS de la racine web, a cote de config.php (<home>/.tsena-secrets/signature.png, posee
+ * par `outils/console_admin.py --poser-signature`) : seule la console d'un appareil reconnu la lit.
+ * Jamais dans public/ ni dans le depot (PUBLIC).
+ */
+function tsena_adm_signature(): ?string
+{
+    $f = tsena_home() . '/.tsena-secrets/signature.png';
+    if (!is_file($f) || filesize($f) > 600000) {
+        return null;
+    }
+    $png = (string)@file_get_contents($f);
+    if (strncmp($png, "\x89PNG\r\n\x1a\n", 8) !== 0) {
+        return null;
+    }
+    return 'data:image/png;base64,' . base64_encode($png);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

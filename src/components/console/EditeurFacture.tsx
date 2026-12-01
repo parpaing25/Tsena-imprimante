@@ -53,7 +53,13 @@ function Champ({ id, label, children, className = "" }: { id: string; label: str
   );
 }
 
-const EditeurFacture = ({ initial, onAnnuler, onEmise }: { initial: BrouillonFacture; onAnnuler: () => void; onEmise: (f: Facture) => void }) => {
+const EditeurFacture = ({ initial, prochain, signatureOk, onAnnuler, onEmise }: {
+  initial: BrouillonFacture;
+  prochain: string;
+  signatureOk: boolean;
+  onAnnuler: () => void;
+  onEmise: (f: Facture) => void;
+}) => {
   const [b, setB] = useState<BrouillonFacture>(initial);
   const [tentee, setTentee] = useState(false);
   const [confirmer, setConfirmer] = useState(false);
@@ -193,6 +199,23 @@ const EditeurFacture = ({ initial, onAnnuler, onEmise }: { initial: BrouillonFac
           </div>
         )}
         <Champ id="notes" label="Notes sur la facture" className="mt-4"><Textarea id="notes" value={b.notes} onChange={(e) => setB((x) => ({ ...x, notes: e.target.value }))} maxLength={500} rows={2} /></Champ>
+        <div className="mt-4 flex items-start gap-3">
+          <input
+            id="signee"
+            type="checkbox"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-[hsl(var(--primary))]"
+            checked={Boolean(b.signee)}
+            onChange={(e) => setB((x) => ({ ...x, signee: e.target.checked }))}
+          />
+          <div className="min-w-0">
+            <Label htmlFor="signee" className="text-sm">Signer la facture avec ma signature</Label>
+            <p className="text-xs text-muted-foreground">
+              {signatureOk
+                ? "Elle se place dans le cadre « Pour Tsena Imprimante » du PDF."
+                : "Signature pas encore posée sur le serveur : la facture partira avec un cadre à signer à la main."}
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="rounded-lg border bg-card p-4 sm:p-5" aria-label="Totaux">
@@ -230,8 +253,8 @@ const EditeurFacture = ({ initial, onAnnuler, onEmise }: { initial: BrouillonFac
           <AlertDialogHeader>
             <AlertDialogTitle>Émettre la facture de {ariary(t.total)} ?</AlertDialogTitle>
             <AlertDialogDescription>
-              Le serveur lui donne le numéro suivant (FA-{new Date().getFullYear()}-…). Une facture émise ne se modifie plus : on peut
-              seulement enregistrer un paiement ou l'annuler, et son numéro reste au registre.
+              Elle prendra le numéro {prochain || "suivant"}{b.signee && signatureOk ? ", avec votre signature" : ", sans signature"}. Une
+              facture émise ne se modifie plus : on peut seulement enregistrer un paiement ou l'annuler, et son numéro reste au registre.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

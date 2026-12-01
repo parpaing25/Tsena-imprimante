@@ -35,6 +35,13 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 RACINE = Path(__file__).resolve().parents[2]
 CLE = secrets.token_hex(32)
 IMAGE = "php:8.1-cli-alpine"
+# Andry, 01/12/2026 : 2026 part de FA-2026-0151 (TSENA_ADM_DEPART dans _admin.php)
+DEPART = 151 if time.strftime("%Y") == "2026" else 1
+
+
+def num(rang: int) -> str:
+    """Numero de la rang-ieme facture emise par le banc (1 = la premiere)."""
+    return f"FA-{time.strftime('%Y')}-{DEPART + rang - 1:04d}"
 
 
 def _port_libre() -> int:
@@ -224,7 +231,7 @@ def test_facture_totaux_recalcules_et_numero(serveur, cookie):
     assert code == 200, rep
     fa = rep["facture"]
     an = time.strftime("%Y")
-    assert fa["numero"] == f"FA-{an}-0001"
+    assert fa["numero"] == num(1)
     assert fa["sous_total"] == 2 * 860000 + 15000
     assert fa["total"] == 2 * 860000 + 15000 + 10000 - 5000
     assert fa["paiement"]["montant_paye"] == fa["total"] and fa["paiement"]["statut"] == "payee"
@@ -251,7 +258,7 @@ def test_facture_invalide_ne_consomme_pas_de_numero(serveur, cookie, modif, erre
 def test_numerotation_sans_trou_apres_refus(serveur, cookie):
     code, rep, _ = emettre(serveur, cookie, {**FACTURE, "paiement": {"statut": "a_payer"}})
     assert code == 200
-    assert rep["facture"]["numero"].endswith("-0002"), rep["facture"]["numero"]
+    assert rep["facture"]["numero"] == num(2), rep["facture"]["numero"]
 
 
 def test_numerotation_concurrente_sans_doublon(serveur, cookie):
@@ -268,31 +275,30 @@ def test_numerotation_concurrente_sans_doublon(serveur, cookie):
         f.join()
     assert not erreurs, erreurs
     suffixes = sorted(int(n.rsplit("-", 1)[1]) for n in numeros)
-    assert suffixes == list(range(3, 11)), suffixes
+    assert suffixes == list(range(DEPART + 2, DEPART + 10)), suffixes
 
 
 def test_paiement_puis_annulation(serveur, cookie):
-    an = time.strftime("%Y")
-    num = f"FA-{an}-0002"
+    num_ = num(2)
     code, rep, _ = appel(serveur, "POST", "/api/admin.php?action=facture_paiement",
-                         {"numero": num, "paiement": {"statut": "acompte", "mode": "especes", "montant_paye": 500000}}, cookie=cookie)
+                         {"numero": num_, "paiement": {"statut": "acompte", "mode": "especes", "montant_paye": 500000}}, cookie=cookie)
     assert code == 200 and rep["facture"]["paiement"]["montant_paye"] == 500000, rep
-    code, rep, _ = appel(serveur, "POST", "/api/admin.php?action=facture_annuler", {"numero": num, "motif": "x"}, cookie=cookie)
+    code, rep, _ = appel(serveur, "POST", "/api/admin.php?action=facture_annuler", {"numero": num_, "motif": "x"}, cookie=cookie)
     assert code == 400  # motif trop court
-    code, rep, _ = appel(serveur, "POST", "/api/admin.php?action=facture_annuler", {"numero": num, "motif": "erreur de client"}, cookie=cookie)
+    code, rep, _ = appel(serveur, "POST", "/api/admin.php?action=facture_annuler", {"numero": num_, "motif": "erreur de client"}, cookie=cookie)
     assert code == 200 and rep["facture"]["statut"] == "annulee"
     code, rep, _ = appel(serveur, "POST", "/api/admin.php?action=facture_paiement",
-                         {"numero": num, "paiement": {"statut": "payee", "mode": "mvola"}}, cookie=cookie)
+                         {"numero": num_, "paiement": {"statut": "payee", "mode": "mvola"}}, cookie=cookie)
     assert code == 409
-    code, rep, _ = appel(serveur, "POST", "/api/admin.php?action=facture_annuler", {"numero": num, "motif": "encore"}, cookie=cookie)
+    code, rep, _ = appel(serveur, "POST", "/api/admin.php?action=facture_annuler", {"numero": num_, "motif": "encore"}, cookie=cookie)
     assert code == 409
     code, rep, _ = appel(serveur, "GET", "/api/admin.php?action=factures", cookie=cookie)
     assert code == 200
     par_num = {f["numero"]: f for f in rep["factures"]}
-    assert par_num[num]["statut"] == "annulee" and len(par_num[num]["historique"]) == 3
+    assert par_num[num_]["statut"] == "annulee" and len(par_num[num_]["historique"]) == 3
     # le numero annule reste au registre : la suivante ne le reprend pas
     code, rep2, _ = emettre(serveur, cookie, FACTURE)
-    assert rep2["facture"]["numero"].endswith("-0011")
+    assert rep2["facture"]["numero"] == num(11)
     assert rep["resume"]["nombre_total"] == 9  # 10 emises, une annulee
 
 
@@ -338,6 +344,36 @@ def test_stats(serveur, cookie):
     assert s["provenances"][0]["cle"] == "Facebook"
     assert {"cle": "canon-g2470", "n": 2} in s["produits"]
     assert s["factures"]["nombre_mois"] >= 1 and s["admin_exclu_depuis"]
+
+
+# ── Signature d'Andry (hors racine web, lue par la console seulement) ──────────
+
+PNG_1PX = bytes.fromhex(
+    "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
+    "1f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082"
+)
+
+
+def test_signature_absente_puis_posee(serveur, cookie):
+    code, rep, _ = appel(serveur, "GET", "/api/admin.php?action=signature", cookie=cookie)
+    assert code == 200 and rep["image"] is None
+    (serveur["dossier"] / ".tsena-secrets" / "signature.png").write_bytes(PNG_1PX)
+    code, rep, _ = appel(serveur, "GET", "/api/admin.php?action=signature", cookie=cookie)
+    assert code == 200 and rep["image"].startswith("data:image/png;base64,iVBORw0KGgo")
+    code, _, _ = appel(serveur, "GET", "/api/admin.php?action=signature")
+    assert code == 403
+    (serveur["dossier"] / ".tsena-secrets" / "signature.png").write_bytes(b"<?php echo 1;")
+    code, rep, _ = appel(serveur, "GET", "/api/admin.php?action=signature", cookie=cookie)
+    assert rep["image"] is None, "un fichier qui n'est pas un PNG ne doit jamais partir"
+
+
+def test_signee_retenue_avec_la_facture(serveur, cookie):
+    code, rep, _ = emettre(serveur, cookie, {**FACTURE, "signee": True})
+    assert code == 200 and rep["facture"]["signee"] is True
+    code, rep, _ = emettre(serveur, cookie, {**FACTURE, "signee": "oui"})
+    assert rep["facture"]["signee"] is False, "seul le booleen true signe"
+    code, rep, _ = appel(serveur, "GET", "/api/admin.php?action=factures", cookie=cookie)
+    assert rep["resume"]["prochain"] == num(15)
 
 
 # ── Oublier un appareil ───────────────────────────────────────────────────────

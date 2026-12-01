@@ -42,6 +42,7 @@ export function brouillonVide(): BrouillonFacture {
     date_vente: aujourdhuiMada(),
     notes: "",
     source: "",
+    signee: true,
   };
 }
 

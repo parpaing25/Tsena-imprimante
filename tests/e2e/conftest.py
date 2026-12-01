@@ -39,6 +39,14 @@ FAUX_ADMIN: dict = {"appels": [], "factures": [], "traitees": set()}
 COOKIE_ESSAI = "tsena_admin=essai"
 
 
+PNG_ESSAI = ("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
+# TSENA_SIGNATURE_ESSAI=<png> : la VRAIE signature, lue sur le PC pour regarder le PDF signe.
+# Jamais copiee dans ce depot (il est PUBLIC) : le chemin vient de l'environnement.
+if os.environ.get("TSENA_SIGNATURE_ESSAI"):
+    import base64
+    PNG_ESSAI = base64.b64encode(Path(os.environ["TSENA_SIGNATURE_ESSAI"]).read_bytes()).decode()
+
+
 def _faux_admin(handler, corps: bytes):
     from datetime import datetime
     from urllib.parse import parse_qs, urlparse
@@ -54,10 +62,15 @@ def _faux_admin(handler, corps: bytes):
     def cle(*paires):
         return [{"cle": k, "n": n} for k, n in paires]
 
+    def numero(rang):
+        # comme le vrai serveur : 2026 part de FA-2026-0151 (TSENA_ADM_DEPART), les autres annees de 0001
+        return "FA-%s-%04d" % (an, (150 if an == "2026" else 0) + rang)
+
     def resume_factures():
         fs = FAUX_ADMIN["factures"]
         return {"mois": an + "-12", "nombre_mois": len(fs), "facture_mois": sum(f["total"] for f in fs),
-                "encaisse_mois": sum(f["paiement"]["montant_paye"] for f in fs), "reste_du": 0, "a_relancer": 0, "nombre_total": len(fs)}
+                "encaisse_mois": sum(f["paiement"]["montant_paye"] for f in fs), "reste_du": 0, "a_relancer": 0, "nombre_total": len(fs),
+                "prochain": numero(len(fs) + 1)}
 
     appareil = {"id": "a1", "nom": "Chrome sur Windows", "cree_le": "2026-12-01T10:00:00+03:00"}
     if action == "appairer":
@@ -118,11 +131,14 @@ def _faux_admin(handler, corps: bytes):
         paiement = dict(f.get("paiement") or {})
         paiement["montant_paye"] = total if paiement.get("statut") == "payee" else int(paiement.get("montant_paye") or 0)
         fa = dict(f)
-        fa.update({"numero": "FA-%s-%04d" % (an, len(FAUX_ADMIN["factures"]) + 1), "date": datetime.now().strftime("%Y-%m-%d"),
+        fa.update({"numero": numero(len(FAUX_ADMIN["factures"]) + 1), "date": datetime.now().strftime("%Y-%m-%d"),
                    "emise_le": datetime.now().astimezone().isoformat(), "statut": "emise", "sous_total": st, "total": total,
                    "paiement": paiement})
         FAUX_ADMIN["factures"].append(fa)
         statut, rep = 200, {"ok": True, "facture": fa}
+    elif action == "signature":
+        # PNG de 1 x 1 pixel : assez pour que jsPDF le dessine, rien de la vraie signature
+        statut, rep = 200, {"ok": True, "image": "data:image/png;base64," + PNG_ESSAI}
     elif action == "appareils":
         statut, rep = 200, {"ok": True, "appareils": [dict(appareil, navigateur="Mozilla/5.0", derniere_vue=appareil["cree_le"], courant=True)]}
     else:

@@ -116,6 +116,7 @@ def test_facture_depuis_une_demande(navigateur, base_url, tmp_path):
 
     page.get_by_role("heading", name="Nouvelle facture").wait_for()
     assert page.get_by_label("Nom *").input_value() == "Rasoa Essai"
+    assert page.get_by_label("Signer la facture avec ma signature").is_checked(), "signée par défaut"
     ligne = page.get_by_role("listitem", name="Ligne 1")
     assert ligne.get_by_label("Désignation *").input_value() == "Canon PIXMA G2470"
     assert ligne.get_by_label("Quantité").input_value() == "2"
@@ -135,9 +136,11 @@ def test_facture_depuis_une_demande(navigateur, base_url, tmp_path):
     page.get_by_role("button", name="Émettre la facture").click()
     dialogue = page.get_by_role("alertdialog")
     assert "1 730 000 Ar" in dialogue.inner_text()
+    assert "avec votre signature" in dialogue.inner_text()
+    assert re.search(r"FA-\d{4}-0(151|001)", dialogue.inner_text()), "le numéro qui sera pris doit être annoncé"
     dialogue.get_by_role("button", name="Émettre").click()
 
-    panneau = page.get_by_role("region", name=re.compile(r"Facture FA-\d{4}-0001 émise"))
+    panneau = page.get_by_role("region", name=re.compile(r"Facture FA-\d{4}-0(151|001) émise"))
     panneau.wait_for()
     assert "1 730 000 Ar" in panneau.inner_text()
     emise = FAUX_ADMIN["factures"][0]
@@ -146,10 +149,12 @@ def test_facture_depuis_une_demande(navigateur, base_url, tmp_path):
     with page.expect_download() as pdf:
         panneau.get_by_role("button", name="PDF").click()
     nom = pdf.value.suggested_filename
-    assert re.fullmatch(r"Facture-FA-\d{4}-0001-Rasoa-Essai\.pdf", nom), nom
+    assert re.fullmatch(r"Facture-FA-\d{4}-0(151|001)-Rasoa-Essai\.pdf", nom), nom
     cible = (CAPTURES or tmp_path) / nom
     pdf.value.save_as(str(cible))
     assert cible.stat().st_size > 20000
+    # logo + QR + signature : trois images (sans signature, il n'y en a que deux)
+    assert cible.read_bytes().count(b"/Subtype /Image") >= 3, "la signature doit être dessinée"
 
     with page.expect_popup() as wa, page.expect_download():
         panneau.get_by_role("button", name="WhatsApp").click()

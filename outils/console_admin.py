@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Console d'administration de tsenaimprimante.fonenako.mg — faire reconnaitre un navigateur de ce PC.
 
-    python outils/console_admin.py               # ouvre /console dans le navigateur par defaut et le fait reconnaitre
+    python outils/console_admin.py               # ouvre /console dans le navigateur par defaut ET Chrome, et les fait reconnaitre
+    python outils/console_admin.py --navigateur chrome   # un seul navigateur (defaut, chrome, firefox, edge)
     python outils/console_admin.py --lien        # affiche un lien d'enregistrement (5 min, une fois) pour un autre appareil
     python outils/console_admin.py --poser-cle   # cree la cle sur ce PC (si absente) et la pose dans config.php du serveur
     python outils/console_admin.py --verifier    # compare la cle du PC et celle du serveur (empreintes seulement)
+    python outils/console_admin.py --poser-signature   # depose la signature d'Andry hors du site public (factures)
 
 La cle vit dans ~/.tsena-secrets/cle_admin.txt, JAMAIS dans ce depot (il est PUBLIC), et dans
 <home>/.tsena-secrets/config.php sur o2switch (entree 'cle_admin'). Le navigateur ne la recoit
@@ -233,15 +235,89 @@ def verifier() -> int:
     return 0 if hmac.compare_digest(cle, distante) and code == 403 else 1
 
 
+SIGNATURE_LOCALE = Path.home() / ".oti-secrets" / "signature-andry-transparente.png"
+SIGNATURE_DISTANTE = ".tsena-secrets/signature.png"
+
+
+def poser_signature() -> int:
+    """Depose la signature d'Andry HORS du site public (<home>/.tsena-secrets/signature.png).
+
+    Seul /api/admin.php?action=signature la lit, pour un appareil reconnu. Jamais dans ce depot
+    (il est PUBLIC) ni dans public/ ou dist/. Le PDF la dessine en 538 x 338 (factureGenerator.ts).
+    """
+    if not SIGNATURE_LOCALE.is_file():
+        sys.exit(f"signature introuvable : {SIGNATURE_LOCALE}")
+    donnees = SIGNATURE_LOCALE.read_bytes()
+    if not donnees.startswith(b"\x89PNG\r\n\x1a\n"):
+        sys.exit("la signature n'est pas un PNG")
+    if len(donnees) > 600_000:
+        sys.exit(f"signature trop lourde ({len(donnees)} octets, 600 000 au plus : _admin.php la refuserait)")
+    ftp = connecter()
+    try:
+        temporaire = SIGNATURE_DISTANTE + ".nouveau"
+        ftp.storbinary(f"STOR {temporaire}", io.BytesIO(donnees))
+        try:
+            ftp.sendcmd(f"SITE CHMOD 600 {temporaire}")
+        except ftplib.error_perm:
+            pass
+        ftp.rename(temporaire, SIGNATURE_DISTANTE)  # remplace l'ancienne d'un coup (comme config.php)
+        relu = lire_distant(ftp, SIGNATURE_DISTANTE)
+    finally:
+        try:
+            ftp.quit()
+        except Exception:
+            pass
+    if relu != donnees:
+        sys.exit("relecture differente de l'envoi : signature a reposer")
+    print(f"signature deposee et relue ({len(relu)} octets, sha256 {hashlib.sha256(relu).hexdigest()[:12]}), hors du site public")
+    return 0
+
+
+NAVIGATEURS = {
+    "chrome": [r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+               str(Path.home() / "AppData/Local/Google/Chrome/Application/chrome.exe")],
+    "firefox": [r"C:\Program Files\Mozilla Firefox\firefox.exe", r"C:\Program Files (x86)\Mozilla Firefox\firefox.exe"],
+    "edge": [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"],
+}
+
+
+def navigateur_par_defaut() -> str:
+    """chrome / firefox / edge / '' d'apres le choix de Windows pour https (01/12/2026 : Firefox chez Andry)."""
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice") as k:
+            prog = str(winreg.QueryValueEx(k, "ProgId")[0]).lower()
+    except OSError:
+        return ""
+    return "chrome" if "chrome" in prog else "firefox" if "firefox" in prog else "edge" if "edge" in prog else ""
+
+
+def ouvrir(nom: str, cle: str) -> bool:
+    """Ouvre /console dans CE navigateur avec un code neuf (un code ne sert qu'une fois)."""
+    if nom == "defaut":
+        return webbrowser.open(lien(cle))
+    exe = next((p for p in NAVIGATEURS[nom] if Path(p).is_file()), None)
+    if not exe:
+        print(f"{nom} n'est pas installe sur ce PC")
+        return False
+    subprocess.Popen([exe, lien(cle)], close_fds=True)
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Console d'administration Tsena : reconnaitre un navigateur de ce PC.")
+    ap.add_argument("--navigateur", choices=["defaut", "chrome", "firefox", "edge"], default=None,
+                    help="un seul navigateur (sans cette option : le navigateur par defaut ET Chrome)")
     groupe = ap.add_mutually_exclusive_group()
     groupe.add_argument("--lien", action="store_true", help="afficher un lien d'enregistrement (5 min, une fois)")
     groupe.add_argument("--poser-cle", action="store_true", help="creer la cle (si absente) et la poser sur le serveur")
     groupe.add_argument("--verifier", action="store_true", help="comparer la cle du PC et celle du serveur")
+    groupe.add_argument("--poser-signature", action="store_true", help="deposer la signature d'Andry hors du site public")
     a = ap.parse_args()
     if a.poser_cle:
         return poser_cle()
+    if a.poser_signature:
+        return poser_signature()
     if a.verifier:
         return verifier()
     cle = cle_locale()
@@ -249,9 +325,18 @@ def main() -> int:
         print("Lien valable 5 minutes, pour UN appareil :")
         print(lien(cle))
         return 0
-    print("Ouverture de la console de Tsena Imprimante dans le navigateur…")
-    print("Ce navigateur sera reconnu pour un an : le bandeau « Console » apparaitra sur le site.")
-    webbrowser.open(lien(cle))
+    # Andry se sert de Firefox (navigateur par defaut) ET de Chrome : sans option, les deux sont reconnus,
+    # chacun avec son propre code (01/12/2026 : seul Firefox l'etait, Chrome ne montrait pas le bandeau).
+    if a.navigateur:
+        cibles = [a.navigateur]
+    else:
+        defaut = navigateur_par_defaut()
+        cibles = [defaut or "defaut"] + (["chrome"] if defaut != "chrome" else [])
+    print("Ouverture de la console de Tsena Imprimante dans : " + ", ".join(cibles))
+    ouverts = [c for c in cibles if ouvrir(c, cle)]
+    if not ouverts:
+        return 1
+    print("Chaque navigateur ouvert est reconnu pour un an : le bandeau « Console » apparait sur le site.")
     return 0
 
 
