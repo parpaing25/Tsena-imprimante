@@ -391,8 +391,8 @@ const ContactSection = () => {
                       <div className="text-muted-foreground">Espèces, virement, Mobile Money</div>
                     </div>
                     <div className="border-l-2 border-accent pl-3">
-                      <div className="font-medium text-accent">Garantie ?</div>
-                      <div className="text-muted-foreground">Constructeur, durée selon le modèle</div>
+                      <div className="font-medium text-accent">Installation ?</div>
+                      <div className="text-muted-foreground">Gratuite à Tana, avec un premier test d'impression</div>
                     </div>
                   </div>
                   <Button asChild variant="outline" className="w-full mt-4" size="sm">

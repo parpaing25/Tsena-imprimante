@@ -37,12 +37,6 @@ export const AIDE_FAQ: EntreeAide[] = [
     mg: "Livraison + installation MAIMAIM-POANA ao Tana Ville. Azo atao ny livraison any amin'ny faritra (ny saran-dalana sy ny fotoana dia arakaraka ny tanàna, hita ao amin'ny devis).",
   },
   {
-    cle: "garantie",
-    question: "Les imprimantes sont-elles garanties ?",
-    fr: "Toutes nos imprimantes sont neuves sous carton, avec garantie & SAV. Pour la durée exacte de garantie du modèle qui vous intéresse, demandez-nous : elle figure sur le devis.",
-    mg: "Vaovao ao anaty carton daholo ny imprimante, misy garantie & SAV. Ho an'ny faharetan'ny garantie amin'ny modely tianao, anontanio izahay : voasoratra ao amin'ny devis.",
-  },
-  {
     cle: "installation",
     question: "Qui installe l'imprimante ?",
     fr: "À Tana Ville, nous livrons ET nous installons gratuitement : branchement, Wi-Fi, pilotes sur votre ordinateur ou votre téléphone, premier test d'impression.",

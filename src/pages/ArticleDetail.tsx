@@ -45,7 +45,7 @@ const ArticleDetail = () => {
         <p>Les imprimantes à cartouches restent une solution <strong>fiable et accessible</strong> avec leurs propres avantages :</p>
         <ul>
           <li>💵 <strong>Investissement initial moindre :</strong> Prix d'achat plus abordable</li>
-          <li>🎨 <strong>Qualité constante :</strong> Impression de haute qualité garantie</li>
+          <li>🎨 <strong>Qualité constante :</strong> Impression de haute qualité, page après page</li>
           <li>🛒 <strong>Disponibilité :</strong> Cartouches facilement trouvables partout à Madagascar</li>
           <li>🔧 <strong>Simplicité :</strong> Installation et remplacement ultra-simple</li>
         </ul>
@@ -106,7 +106,7 @@ const ArticleDetail = () => {
         <p>Canon frappe fort avec sa nouvelle gamme MAXIFY qui repousse les limites de l'impression professionnelle ! ⚡</p>
         <ul>
           <li>📶 <strong>Wi-Fi 6 :</strong> Connexion ultra-rapide et stable - fini les coupures !</li>
-          <li>🌿 <strong>Impression recto-verso automatique :</strong> Économies de papier garanties (jusqu'à 50% !)</li>
+          <li>🌿 <strong>Impression recto-verso automatique :</strong> Jusqu'à 50 % de papier en moins</li>
           <li>📱 <strong>Écran tactile 4.3" :</strong> Interface intuitive et moderne comme votre smartphone</li>
           <li>⚡ <strong>Vitesse d'impression :</strong> Jusqu'à 24 pages par minute - Productivité maximale !</li>
           <li>🔒 <strong>Sécurité avancée :</strong> Protection des documents sensibles</li>
@@ -400,7 +400,7 @@ const ArticleDetail = () => {
           <ul>
             <li>⚡ <strong>Vitesse :</strong> 24 pages/minute - Productivité maximale</li>
             <li>📊 <strong>Documents pro :</strong> Qualité laser pour vos présentations</li>
-            <li>🔄 <strong>Recto-verso auto :</strong> Économies de papier garanties</li>
+            <li>🔄 <strong>Recto-verso auto :</strong> Moins de papier consommé</li>
             <li>📱 <strong>Cloud ready :</strong> Impression directe depuis Google Drive</li>
             <li>💼 <strong>Volume :</strong> Jusqu'à 3000 pages/mois</li>
           </ul>

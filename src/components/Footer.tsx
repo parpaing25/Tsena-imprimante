@@ -41,7 +41,7 @@ const Footer = () => {
             </div>
             <p className="hidden text-sm leading-relaxed opacity-80 sm:block">
               Votre partenaire de confiance pour tous vos besoins d'impression à Madagascar.
-              Canon, HP, Epson — neuf sous carton, garantie constructeur.
+              Canon, HP, Epson — neuf sous carton.
             </p>
             <Button onClick={handleCall} className="btn-call hidden bg-success hover:bg-success/90 sm:inline-flex">
               <Phone className="mr-2 h-4 w-4" aria-hidden="true" />
@@ -75,7 +75,7 @@ const Footer = () => {
                 </li>
                 <li><Link to="/conseils" className="inline-block py-1 transition-colors hover:text-accent-light">Conseils d'achat</Link></li>
                 <li><Link to="/aide" className="inline-block py-1 transition-colors hover:text-accent-light">Aide &amp; dépannage</Link></li>
-                <li><Link to="/faq" className="inline-block py-1 transition-colors hover:text-accent-light">SAV &amp; garantie</Link></li>
+                <li><Link to="/faq" className="inline-block py-1 transition-colors hover:text-accent-light">SAV &amp; questions</Link></li>
               </ul>
             </div>
           </div>

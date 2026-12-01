@@ -17,7 +17,6 @@ const FAQ_JSONLD = {
     { "@type": "Question", name: "Y a-t-il des frais de livraison ?", acceptedAnswer: { "@type": "Answer", text: "Livraison et installation gratuites à Antananarivo. En province, frais selon la ville et le poids (taxi-brousse ou avion), indiqués sur le devis avant validation." } },
     { "@type": "Question", name: "Quels sont les délais de livraison ?", acceptedAnswer: { "@type": "Answer", text: "Antananarivo : 24 à 48 h selon disponibilité. Antsirabe : 2 à 3 jours. Autres régions : 3 à 7 jours." } },
     { "@type": "Question", name: "L'installation est-elle comprise ?", acceptedAnswer: { "@type": "Answer", text: "Oui, gratuite à Antananarivo : branchement, Wi-Fi, pilotes sur ordinateur ou téléphone, premier test d'impression. Ailleurs, assistance téléphonique gratuite." } },
-    { "@type": "Question", name: "Les imprimantes sont-elles garanties ?", acceptedAnswer: { "@type": "Answer", text: "Toutes les imprimantes sont neuves sous carton avec garantie constructeur et SAV. La durée exacte dépend du modèle et figure sur le devis." } },
     { "@type": "Question", name: "Vendez-vous les encres et consommables ?", acceptedAnswer: { "@type": "Answer", text: "Oui : bouteilles, cartouches et toners pour les imprimantes vendues. Indiquez le modèle, nous donnons la référence et le prix." } },
     { "@type": "Question", name: "Jet d'encre, laser ou réservoir : que choisir ?", acceptedAnswer: { "@type": "Answer", text: "Jet d'encre pour de petits volumes couleur ; laser pour le noir et blanc rapide et les gros volumes ; réservoir (Canon série G, Epson EcoTank) pour la couleur au coût par page le plus bas." } },
   ],
@@ -36,14 +35,14 @@ const FAQ = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>FAQ - Questions Fréquentes | Tsena Imprimante Madagascar</title>
-        <meta name="description" content="Réponses aux questions fréquentes sur l'achat, la livraison, la garantie et l'installation d'imprimantes Canon, HP, Epson à Madagascar." />
+        <meta name="description" content="Réponses aux questions fréquentes sur l'achat, la livraison, l'installation et le SAV d'imprimantes Canon, HP, Epson à Madagascar." />
         <link rel="canonical" href="https://tsenaimprimante.fonenako.mg/faq" />
         <script type="application/ld+json">{JSON.stringify(FAQ_JSONLD)}</script>
       </Helmet>
       <Header />
       <EnTetePage
         titre={"Questions fréquentes"}
-        sousTitre={"Les réponses à vos questions sur nos imprimantes, la livraison, la garantie et le support."}
+        sousTitre={"Les réponses à vos questions sur nos imprimantes, la livraison et le support."}
         icone={<HelpCircle className="h-12 w-12" aria-hidden="true" />}
         fil={[{ libelle: "Questions fréquentes" }]}
       />
@@ -151,11 +150,9 @@ const FAQ = () => {
                     <AccordionContent className="px-6 pb-4">
                       <div className="space-y-4">
                         <div>
-                          <h4 className="font-semibold mb-2">Garantie des produits</h4>
+                          <h4 className="font-semibold mb-2">Support technique</h4>
                           <p className="text-muted-foreground">
-                            • Canon, HP, Epson : garantie constructeur (durée précisée sur le devis, selon le modèle)<br/>
-                            • Support technique gratuit pendant toute la durée de vie du produit<br/>
-                            La garantie couvre les défauts de fabrication, pas l'usure normale.
+                            • Support technique gratuit pendant toute la durée de vie du produit
                           </p>
                         </div>
                         <div>
@@ -203,8 +200,8 @@ const FAQ = () => {
                         <div>
                           <h4 className="font-semibold mb-2">Cartouches originales vs compatibles ?</h4>
                           <p className="text-muted-foreground">
-                            • <strong>Originales :</strong> Garantie constructeur, qualité optimale, prix plus élevé<br/>
-                            • <strong>Compatibles :</strong> Qualité correcte, prix réduit, garantie limitée<br/>
+                            • <strong>Originales :</strong> Qualité optimale, prix plus élevé<br/>
+                            • <strong>Compatibles :</strong> Qualité correcte, prix réduit<br/>
                             Nous recommandons les originales pour un usage professionnel intensif.
                           </p>
                         </div>

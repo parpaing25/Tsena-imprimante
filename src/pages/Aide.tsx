@@ -36,7 +36,7 @@ const Aide = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>Aide & dépannage imprimante | Tsena Imprimante Madagascar</title>
-        <meta name="description" content="Kit externe, réservoir ou laser, livraison, garantie, consommables, pannes courantes : les réponses de Tsena Imprimante en français et en malgache." />
+        <meta name="description" content="Kit externe, réservoir ou laser, livraison, consommables, pannes courantes : les réponses de Tsena Imprimante en français et en malgache." />
         <link rel="canonical" href="https://tsenaimprimante.fonenako.mg/aide" />
         <script type="application/ld+json">{JSON.stringify(jsonld)}</script>
       </Helmet>

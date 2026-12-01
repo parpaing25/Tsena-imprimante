@@ -54,7 +54,7 @@ Adresse : Avaradoha, Antananarivo 101, Madagascar (livraison à domicile ; retra
 Langues : français, malgache
 
 ## Conditions
-- Imprimantes neuves sous carton, garantie constructeur et SAV.
+- Imprimantes neuves sous carton, SAV et diagnostic par téléphone gratuit.
 - Livraison + installation GRATUITES à Antananarivo (branchement, Wi-Fi, pilotes, premier test).
 - Livraison en province par taxi-brousse ou avion : frais selon ville et poids, indiqués sur le devis.
 - Paiement : espèces à la livraison, virement, Mobile Money (MVola, Orange Money). Aucun paiement en ligne.
@@ -68,7 +68,7 @@ Catalogue lisible par machine : ${SITE}/products.json
 
 ## Pages utiles
 - [Conseils pour choisir](${SITE}/conseils) — jet d'encre, laser ou réservoir selon l'usage
-- [Questions fréquentes](${SITE}/faq) — commande, paiement, livraison, garantie
+- [Questions fréquentes](${SITE}/faq) — commande, paiement, livraison, SAV
 - [Aide et dépannage](${SITE}/aide) — kit externe, consommables, problèmes courants
 - [Conditions générales](${SITE}/terms) · [Confidentialité](${SITE}/privacy) · [Mentions légales](${SITE}/mentions-legales)
 `;

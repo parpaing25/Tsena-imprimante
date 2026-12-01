@@ -355,7 +355,6 @@ const Conseils = () => {
                     <li>✅ Très économique à l'usage</li>
                     <li>✅ Qualité photo excellente</li>
                     <li>✅ Facile à utiliser</li>
-                    <li>✅ Garantie 1 an</li>
                   </ul>
                   <Button className="w-full btn-hero" onClick={() => handleCommand("Canon PIXMA G2470")}>
                     <Phone className="h-4 w-4 mr-2" />

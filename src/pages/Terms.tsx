@@ -17,7 +17,7 @@ const Terms = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>Conditions Générales | Tsena Imprimante Madagascar</title>
-        <meta name="description" content="Conditions générales de vente et d'utilisation du site Tsena Imprimante Madagascar : commandes, livraison, garantie et paiement." />
+        <meta name="description" content="Conditions générales de vente et d'utilisation du site Tsena Imprimante Madagascar : commandes, livraison, SAV et paiement." />
         <link rel="canonical" href="https://tsenaimprimante.fonenako.mg/terms" />
       </Helmet>
       <Header />
@@ -118,19 +118,11 @@ const Terms = () => {
 
             <Card>
               <CardHeader>
-                <h2 className="text-xl font-semibold leading-none tracking-tight">4. Garanties et SAV</h2>
+                <h2 className="text-xl font-semibold leading-none tracking-tight">4. Service après-vente</h2>
               </CardHeader>
               <CardContent className="space-y-4">
-                <h4 className="font-semibold">Garantie Produits</h4>
                 <ul className="space-y-2 text-muted-foreground">
-                  <li>• Tous nos produits bénéficient de la garantie constructeur (1 an)</li>
-                  <li>• La garantie couvre les défauts de fabrication uniquement</li>
-                  <li>• Exclusions : usure normale, mauvaise utilisation, dommages accidentels</li>
                   <li>• Support technique gratuit pendant toute la durée de vie du produit</li>
-                </ul>
-                
-                <h4 className="font-semibold mt-6">Service Après-Vente</h4>
-                <ul className="space-y-2 text-muted-foreground">
                   <li>• Diagnostic téléphonique gratuit</li>
                   <li>• Intervention sur site possible (tarif selon distance)</li>
                   <li>• Réparation en atelier agréé si nécessaire</li>
@@ -214,7 +206,7 @@ const Terms = () => {
                     modifier à tout moment avec préavis.
                   </p>
                   <p className="text-sm text-muted-foreground mt-4">
-                    <strong>Dernière mise à jour :</strong> Janvier 2025
+                    <strong>Dernière mise à jour :</strong> Décembre 2026
                   </p>
                 </div>
               </CardContent>

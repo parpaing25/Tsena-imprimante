@@ -37,7 +37,7 @@ const SectionFallback = ({ id, className = "" }: { id?: string; className?: stri
 const AVANTAGES = [
   { icone: Truck, couleur: "text-primary", titre: "Livraison", detail: "province", texte: "Nous livrons dans toute l'île, par taxi-brousse ou par avion." },
   { icone: ShieldCheck, couleur: "text-success", titre: "Installation", detail: "gratuite", texte: "À Tana : branchement, Wi-Fi, pilotes et premier test d'impression." },
-  { icone: Wrench, couleur: "text-accent", titre: "SAV &", detail: "garantie", texte: "Neuf sous carton, garantie constructeur, diagnostic téléphonique gratuit." },
+  { icone: Wrench, couleur: "text-accent", titre: "SAV &", detail: "dépannage", texte: "Neuf sous carton, diagnostic téléphonique gratuit." },
   { icone: Printer, couleur: "text-muted-foreground", titre: "Canon HP", detail: "Epson", texte: "Les trois marques que nous savons dépanner et approvisionner en encre." },
 ];
 
@@ -105,7 +105,7 @@ const Index = () => {
             <div className="hidden sm:block">
               <div className="mb-10 text-center">
                 <h2 className="mb-3 text-3xl font-bold text-primary">Pourquoi choisir Tsena Imprimante ?</h2>
-                <p className="text-lg text-muted-foreground">Neuf sous carton, installé chez vous, garanti.</p>
+                <p className="text-lg text-muted-foreground">Neuf sous carton, installé chez vous.</p>
               </div>
               <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
                 {AVANTAGES.map((a) => (

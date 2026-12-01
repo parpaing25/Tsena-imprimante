@@ -300,7 +300,7 @@ const Blog = () => {
                     </div>
                     <div className="cursor-pointer hover:bg-muted p-2 rounded">
                       <h4 className="text-sm font-medium mb-1">
-                        EcoTank : économies garanties
+                        EcoTank : de vraies économies
                       </h4>
                       <p className="text-xs text-muted-foreground">
                         Calcul du retour sur investissement

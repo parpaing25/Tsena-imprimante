@@ -191,7 +191,7 @@ const ProductPage = () => {
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
               <li className="flex items-start gap-2"><Truck className="h-4 w-4 text-success mt-0.5" aria-hidden="true" />Livraison et installation gratuites à Antananarivo</li>
               <li className="flex items-start gap-2"><Truck className="h-4 w-4 text-success mt-0.5" aria-hidden="true" />Livraison en province (taxi-brousse ou avion)</li>
-              <li className="flex items-start gap-2"><ShieldCheck className="h-4 w-4 text-success mt-0.5" aria-hidden="true" />Neuve sous carton, garantie constructeur, SAV</li>
+              <li className="flex items-start gap-2"><ShieldCheck className="h-4 w-4 text-success mt-0.5" aria-hidden="true" />Neuve sous carton, SAV</li>
               <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-success mt-0.5" aria-hidden="true" />Aucun paiement en ligne : nous vous appelons pour confirmer</li>
             </ul>
           </div>
