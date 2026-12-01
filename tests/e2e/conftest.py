@@ -33,6 +33,110 @@ def pytest_addoption(parser):
     parser.addoption("--base-url", action="store", default="", help="URL du site a tester (vide = dist/ local)")
 
 
+# Faux /api/admin.php (console, 01/12/2026) : le vrai PHP est essaye dans Docker par
+# tests/php ; ici on essaie l'ECRAN. Un seul code d'appairage valable : « BON ».
+FAUX_ADMIN: dict = {"appels": [], "factures": [], "traitees": set()}
+COOKIE_ESSAI = "tsena_admin=essai"
+
+
+def _faux_admin(handler, corps: bytes):
+    from datetime import datetime
+    from urllib.parse import parse_qs, urlparse
+
+    q = parse_qs(urlparse(handler.path).query)
+    action = (q.get("action") or [""])[0]
+    reconnu = COOKIE_ESSAI in (handler.headers.get("Cookie") or "")
+    FAUX_ADMIN["appels"].append((action, reconnu))
+    d = json.loads(corps or b"{}") if corps else {}
+    entetes = {}
+    an = datetime.now().strftime("%Y")
+
+    def cle(*paires):
+        return [{"cle": k, "n": n} for k, n in paires]
+
+    def resume_factures():
+        fs = FAUX_ADMIN["factures"]
+        return {"mois": an + "-12", "nombre_mois": len(fs), "facture_mois": sum(f["total"] for f in fs),
+                "encaisse_mois": sum(f["paiement"]["montant_paye"] for f in fs), "reste_du": 0, "a_relancer": 0, "nombre_total": len(fs)}
+
+    appareil = {"id": "a1", "nom": "Chrome sur Windows", "cree_le": "2026-12-01T10:00:00+03:00"}
+    if action == "appairer":
+        code = d.get("code", "")
+        if code == "BON":
+            entetes["Set-Cookie"] = COOKIE_ESSAI + "; Path=/api/; HttpOnly; SameSite=Strict; Max-Age=31536000"
+            statut, rep = 200, {"ok": True, "appareil": appareil}
+        elif code == "PERIME":
+            statut, rep = 403, {"ok": False, "erreur": "code expire", "ecart_horloge_s": 120}
+        else:
+            statut, rep = 403, {"ok": False, "erreur": "code faux"}
+    elif not reconnu:
+        statut, rep = 403, {"ok": False, "erreur": "appareil non reconnu"}
+    elif action == "etat":
+        statut, rep = 200, {"ok": True, "appareil": appareil,
+                            "resume": {"visiteurs_aujourdhui": 12, "en_ce_moment": 2, "demandes_a_traiter": 1 - len(FAUX_ADMIN["traitees"])}}
+    elif action == "stats":
+        j = int((q.get("jours") or ["30"])[0])
+        jours = [{"jour": "%s-11-%02d" % (an, (i % 28) + 1), "visiteurs": (i * 7) % 13, "pages": (i * 11) % 31,
+                  "demandes": 1 if i % 9 == 0 else 0} for i in range(j)]
+        statut, rep = 200, {"ok": True, "stats": {
+            "jours": j, "genere_le": datetime.now().astimezone().isoformat(), "fuseau": "Indian/Antananarivo", "en_ce_moment": 2,
+            "aujourdhui": {"visiteurs": 12, "pages": 31},
+            "periode": {"visites": 180, "pages": 520, "demandes": 4, "contacts": 23, "devis_pdf": 9},
+            "precedente": {"visites": 150, "pages": 540, "demandes": 0, "contacts": 20, "devis_pdf": 7},
+            "parcours": {"visites": 180, "fiche": 95, "devis_pdf": 9, "contacts": 23, "demandes": 4},
+            "par_jour": jours,
+            "heures": [0, 0, 0, 0, 0, 1, 3, 6, 9, 12, 14, 11, 15, 13, 10, 9, 8, 12, 18, 25, 31, 22, 9, 2],
+            "pages": cle(("/", 210), ("/imprimantes/canon-g2470", 60), ("/comparer", 40)),
+            "produits": cle(("canon-g2470", 60), ("canon-g3410", 35)),
+            "provenances": cle(("Facebook", 300), ("Accès direct ou application", 150), ("Google", 70)),
+            "campagnes": cle(("facebook · reel-g2470", 44)),
+            "appareils": cle(("mobile", 430), ("ordinateur", 90)),
+            "langues": cle(("fr", 480), ("en", 40)),
+            "evenements": cle(("clic_whatsapp", 15), ("clic_appel", 8), ("devis_pdf", 9)),
+            "erreurs": [], "demandes_par_type": cle(("devis", 3), ("commande", 1)),
+            "factures": resume_factures(), "admin_exclu_depuis": "2026-12-01T10:00:00+03:00"}}
+    elif action == "demandes":
+        lead = "TS-261130-AB12"
+        statut, rep = 200, {"ok": True, "demandes": [{
+            "id": lead, "recu_le": "2026-11-30T14:05:00+03:00", "type": "devis", "nom": "Rasoa Essai", "telephone": "0341234567",
+            "email": "", "entreprise": "Ecole Essai", "region": "Antananarivo", "sujet": "", "message": "Livraison possible samedi ?",
+            "produits": [{"id": "canon-g2470", "nom": "Canon PIXMA G2470", "quantite": 2, "prix": 860000, "option": ""}],
+            "livraison": "Antananarivo · Livraison locale", "total": 1730000, "page": "/", "traite": lead in FAUX_ADMIN["traitees"],
+            "factures": [f["numero"] for f in FAUX_ADMIN["factures"] if f.get("source") == lead]}]}
+    elif action == "demande":
+        if d.get("traite"):
+            FAUX_ADMIN["traitees"].add(d.get("id"))
+        else:
+            FAUX_ADMIN["traitees"].discard(d.get("id"))
+        statut, rep = 200, {"ok": True}
+    elif action == "factures":
+        statut, rep = 200, {"ok": True, "factures": list(reversed(FAUX_ADMIN["factures"])), "resume": resume_factures()}
+    elif action == "facture_emettre":
+        f = d.get("facture") or {}
+        st = sum(int(l["quantite"]) * int(l["prix_unitaire"]) for l in f.get("lignes", []))
+        total = st + int((f.get("livraison") or {}).get("montant", 0)) - int(f.get("remise", 0))
+        paiement = dict(f.get("paiement") or {})
+        paiement["montant_paye"] = total if paiement.get("statut") == "payee" else int(paiement.get("montant_paye") or 0)
+        fa = dict(f)
+        fa.update({"numero": "FA-%s-%04d" % (an, len(FAUX_ADMIN["factures"]) + 1), "date": datetime.now().strftime("%Y-%m-%d"),
+                   "emise_le": datetime.now().astimezone().isoformat(), "statut": "emise", "sous_total": st, "total": total,
+                   "paiement": paiement})
+        FAUX_ADMIN["factures"].append(fa)
+        statut, rep = 200, {"ok": True, "facture": fa}
+    elif action == "appareils":
+        statut, rep = 200, {"ok": True, "appareils": [dict(appareil, navigateur="Mozilla/5.0", derniere_vue=appareil["cree_le"], courant=True)]}
+    else:
+        statut, rep = 400, {"ok": False, "erreur": "action inconnue (faux serveur)"}
+    brut = json.dumps(rep).encode()
+    handler.send_response(statut)
+    handler.send_header("Content-Type", "application/json")
+    handler.send_header("Content-Length", str(len(brut)))
+    for k, v in entetes.items():
+        handler.send_header(k, v)
+    handler.end_headers()
+    handler.wfile.write(brut)
+
+
 class _Serveur(http.server.SimpleHTTPRequestHandler):
     """Reproduit .htaccess : pre-rendu par dossier, 404 reel, API simulee."""
 
@@ -45,6 +149,8 @@ class _Serveur(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
         n = int(self.headers.get("Content-Length") or 0)
         corps = self.rfile.read(n) if n else b""
+        if self.path.startswith("/api/admin.php"):
+            return _faux_admin(self, corps)
         if self.path.startswith("/api/lead.php"):
             try:
                 d = json.loads(corps or b"{}")
@@ -63,6 +169,8 @@ class _Serveur(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         chemin = self.path.split("?")[0]
+        if chemin == "/api/admin.php":
+            return _faux_admin(self, b"")
         if chemin != "/" and chemin.endswith("/"):
             self.send_response(301)
             self.send_header("Location", chemin.rstrip("/"))

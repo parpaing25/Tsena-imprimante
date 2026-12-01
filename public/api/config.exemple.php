@@ -17,4 +17,7 @@ return [
     'telegram_chat_id'   => '123456789',
     // Cle du rapport hebdomadaire (longue et aleatoire) : openssl rand -hex 24
     'cle_rapport'        => 'remplacer-par-48-caracteres-aleatoires',
+    // Cle de la console d'administration (/console) : la MEME que ~/.tsena-secrets/cle_admin.txt
+    // sur le PC d'Andry. Posee par `python outils/console_admin.py --poser-cle`, jamais a la main.
+    'cle_admin'          => 'remplacer-par-64-caracteres-hexadecimaux',
 ];

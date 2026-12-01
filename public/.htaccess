@@ -43,7 +43,8 @@ AddType text/plain .txt
 ErrorDocument 404 /404.html
 
 # Fichiers qui ne doivent jamais etre servis
-<FilesMatch "^(_commun\.php|config\.exemple\.php|\.env.*|.*\.(jsonl|log|bak|sql))$">
+# (01/12/2026 : tout fichier _*.php — _commun.php, _admin.php — est une bibliotheque, jamais une page)
+<FilesMatch "^(_[a-z_]+\.php|config\.exemple\.php|\.env.*|.*\.(jsonl|log|bak|sql))$">
   Require all denied
 </FilesMatch>
 

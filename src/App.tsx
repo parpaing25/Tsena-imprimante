@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
 import Index from "./pages/Index";
 import { pageVue, installerSuiviErreurs } from "@/lib/mesure";
+import BandeauAdmin from "@/components/BandeauAdmin";
 
 // Pages secondaires en code-splitting (chargées à la demande)
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -20,6 +21,8 @@ const Tutos = lazy(() => import("./pages/Tutos"));
 const ProductPage = lazy(() => import("./pages/ProductPage"));
 const MentionsLegales = lazy(() => import("./pages/MentionsLegales"));
 const Comparateur = lazy(() => import("./pages/Comparateur"));
+// Console d'administration (01/12/2026) : chargée seulement quand on ouvre /console
+const Console = lazy(() => import("./pages/Console"));
 
 const queryClient = new QueryClient();
 
@@ -53,6 +56,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <SuiviNavigation />
+        <BandeauAdmin />
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<Index />} />
@@ -67,6 +71,7 @@ const App = () => (
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/mentions-legales" element={<MentionsLegales />} />
+            <Route path="/console" element={<Console />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

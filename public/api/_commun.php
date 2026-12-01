@@ -41,6 +41,7 @@ function tsena_config(): array
         'telegram_token'     => '',                        // jeton du bot (ex. @TsenaImprimante_bot)
         'telegram_chat_id'   => '',                        // identifiant Telegram d'Andry
         'cle_rapport'        => '',                        // cle pour /api/rapport.php
+        'cle_admin'          => '',                        // cle de la console (01/12/2026), voir _admin.php
         'sel'                => '',                        // sel de hachage (genere si vide)
     ];
     $fichier = tsena_home() . '/.tsena-secrets/config.php';

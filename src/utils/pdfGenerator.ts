@@ -4,7 +4,7 @@ import { getDeliveryRate, formatPrice, DeliveryType } from './deliveryRates';
 import { LOGO_DEVIS, QR_DEVIS } from './devisImages';
 
 // Fonction pour convertir les nombres en lettres
-function numberToWords(num: number): string {
+export function numberToWords(num: number): string {
   const units = ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'];
   const teens = ['dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
   // 70 et 90 sont traités à part (soixante-dix, quatre-vingt-dix) ; 80 prend son s plus bas.
@@ -112,20 +112,20 @@ export interface InvoiceData {
 // ---------------------------------------------------------------------------
 // Palette de marque Tsena Imprimante
 // ---------------------------------------------------------------------------
-type RGB = [number, number, number];
+export type RGB = [number, number, number];
 
 // Charte du site (src/index.css) : le PDF portait le bleu de Fonenako jusqu'au 13/10/2026.
-const BRAND: RGB = [13, 89, 165];       // #0D59A5  bleu Tsena (primary)
-const BRAND_DARK: RGB = [10, 64, 118];  // #0A4076  bleu profond (pied de page)
-const ACCENT: RGB = [174, 75, 4];       // #AE4B04  orange Tsena (accent)
-const ACCENT_CLAIR: RGB = [255, 152, 81]; // #FF9851 orange clair
-const LIGHT: RGB = [244, 246, 248];     // #F4F6F8  fond gris très clair
-const ROW_ALT: RGB = [247, 249, 251];   // ligne alternée
-const BORDER: RGB = [222, 227, 232];    // bordures fines
-const TEXT: RGB = [33, 37, 41];         // texte principal
-const MUTED: RGB = [125, 133, 141];     // texte secondaire
-const WHITE: RGB = [255, 255, 255];
-const HEADER_SUB: RGB = [220, 232, 242]; // texte clair sur bande bleue
+export const BRAND: RGB = [13, 89, 165];       // #0D59A5  bleu Tsena (primary)
+export const BRAND_DARK: RGB = [10, 64, 118];  // #0A4076  bleu profond (pied de page)
+export const ACCENT: RGB = [174, 75, 4];       // #AE4B04  orange Tsena (accent)
+export const ACCENT_CLAIR: RGB = [255, 152, 81]; // #FF9851 orange clair
+export const LIGHT: RGB = [244, 246, 248];     // #F4F6F8  fond gris très clair
+export const ROW_ALT: RGB = [247, 249, 251];   // ligne alternée
+export const BORDER: RGB = [222, 227, 232];    // bordures fines
+export const TEXT: RGB = [33, 37, 41];         // texte principal
+export const MUTED: RGB = [125, 133, 141];     // texte secondaire
+export const WHITE: RGB = [255, 255, 255];
+export const HEADER_SUB: RGB = [220, 232, 242]; // texte clair sur bande bleue
 
 // Géométrie de la page (A4 portrait, mm)
 const PAGE_W = 210;
@@ -146,7 +146,7 @@ const COL_TOTAL = RIGHT; // bord droit (total)
  * pas de forme juridique. On écrit ce qui est vrai, jamais un numéro inventé ; les
  * identifiants s'ajoutent ici et sur /mentions-legales le jour où ils existent.
  */
-const IDENTITE_LEGALE =
+export const IDENTITE_LEGALE =
   'Tsena Imprimante — Avaradoha, Antananarivo 101, Madagascar — Tel 033 71 063 34 / 032 47 041 43 — tsenaimprimante@gmail.com';
 
 const TYPE_LABELS: Record<string, string> = {

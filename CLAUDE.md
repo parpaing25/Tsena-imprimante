@@ -20,6 +20,26 @@ pré-rend toutes les routes. `README.md` fait foi pour tout ce qui n'est pas ici
 - `html2canvas` reste un alias vers un module vide (200 Ko épargnés, `vite.config.ts`).
 - **Aucune caractéristique d'imprimante inventée** : ce qui n'est pas dans `products.ts` ne s'affiche pas.
 
+## Console d'administration `/console` (01/12/2026)
+
+- **Qui la voit** : seul un navigateur reconnu par le serveur (cookie d'appareil HttpOnly, empreinte
+  dans `<home>/.tsena-donnees/admin/appareils.json`). Jamais par adresse IP : chez YAS elle change et elle
+  est partagée entre abonnés. Le PC s'enregistre par le raccourci du Bureau « Tsena - Console admin »
+  (`outils/console_admin.py`) : code HMAC valable 5 minutes, utilisable une fois ; la clé
+  (`~/.tsena-secrets/cle_admin.txt` = `cle_admin` du `config.php` serveur) ne quitte jamais le PC.
+- **Un visiteur n'envoie AUCUNE requête à la console** et ne charge pas son code : le bandeau ne demande
+  l'état que si la marque `tsena.admin` existe dans le navigateur. Les visites des navigateurs reconnus ne
+  sont pas comptées (`evenement.php`).
+- **Factures** : numérotées par le serveur, sans trou, `FA-AAAA-0001`, sous verrou ; registre en ajout
+  seul (`factures/registre.jsonl`). Une facture émise ne se modifie pas : paiement ou annulation, et le
+  numéro reste. **Jamais de facture d'essai en production** (elle prendrait un numéro) : l'émission
+  s'essaie dans Docker (`python -m pytest tests/php -q`) et l'écran contre le faux serveur de
+  `tests/e2e/conftest.py`.
+- 🟠 **La facture ne mentionne NI le NIF NI le STAT** (Andry, 01/12/2026, après un plan qui prévoyait
+  « NIF et STAT : pas encore attribués »). Bas de page = identité de Tsena + « Montants en ariary ».
+- Envoi au client : WhatsApp (PDF téléchargé + discussion ouverte) ou Partager au téléphone. **Pas
+  d'envoi par le mail d'o2switch** (une pièce jointe peut s'y perdre en silence, règle du 06/09).
+
 ## Design et mouvement (25/10/2026)
 
 - Règles du mouvement : **`MOUVEMENT.md`** (décision du site, puis R1 à R17). Une seule bibliothèque

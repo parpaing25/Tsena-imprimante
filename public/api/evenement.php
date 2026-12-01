@@ -17,6 +17,13 @@ if (!tsena_origine_ok()) {
     http_response_code(204);
     exit;
 }
+// Console (01/12/2026) : les visites d'Andry, depuis un navigateur reconnu, ne se comptent
+// pas — sinon chaque passage dans la console gonflerait l'audience qu'elle affiche.
+require __DIR__ . '/_admin.php';
+if (tsena_adm_appareil() !== null) {
+    http_response_code(204);
+    exit;
+}
 if (!tsena_limiter('evt', 400, 3600)) {
     http_response_code(204);
     exit;

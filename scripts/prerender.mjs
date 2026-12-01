@@ -128,8 +128,11 @@ async function main() {
     const erreurs = [];
     page.on('pageerror', (e) => erreurs.push(String(e)));
     page.on('console', (msg) => { if (msg.type() === 'error') erreurs.push(msg.text()); });
+    // Console (01/12/2026) : le pre-rendu ne peint que le CADRE de /console (en-tete, cartes
+    // d'attente) ; la page lit ce drapeau et n'appelle pas le serveur.
+    await page.evaluateOnNewDocument(() => { window.__PRERENDU__ = true; });
 
-    const rendre = async (route, fichierSortie) => {
+    const rendre = async (route, fichierSortie, { tailleMin = 2000 } = {}) => {
       erreurs.length = 0;
       await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'networkidle0', timeout: 60000 });
       try {
@@ -166,7 +169,7 @@ async function main() {
         console.error(`[prerender] ${route} : erreurs JS pendant le rendu :\n` + erreurs.join('\n'));
         process.exit(1);
       }
-      if (capture.rootHtml.length < 2000 || !capture.rootHtml.includes('Tsena Imprimante')) {
+      if (capture.rootHtml.length < tailleMin || !capture.rootHtml.includes('Tsena Imprimante')) {
         console.error(`[prerender] ${route} : HTML capturé suspect (${capture.rootHtml.length} caractères). Abandon.`);
         process.exit(1);
       }
@@ -184,6 +187,8 @@ async function main() {
       const sortie = route === '/' ? join(DIST, 'index.html') : join(DIST, route.replace(/^\//, ''), 'index.html');
       await rendre(route, sortie);
     }
+    // Console d'administration : cadre seul (noindex), hors du plan du site (pas dans ROUTES_STATIQUES)
+    await rendre('/console', join(DIST, 'console', 'index.html'), { tailleMin: 600 });
     // Page 404 : une route qui n'existe pas, rendue par NotFound
     await rendre('/__introuvable__', join(DIST, '404.html'));
   } finally {
