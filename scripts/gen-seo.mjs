@@ -45,7 +45,7 @@ const lignesProduits = produits.map((p) => {
 });
 const llms = `# Tsena Imprimante
 
-> Vente d'imprimantes neuves Canon, HP et Epson à Madagascar (Antananarivo), avec livraison en province, installation gratuite à Tana et service après-vente. Prix affichés en ariary (Ar / MGA), toutes taxes comprises.
+> Vente d'imprimantes neuves Canon, HP et Epson à Madagascar (Antananarivo), avec livraison dans toute l'île et service après-vente. Prix affichés en ariary (Ar / MGA), toutes taxes comprises.
 
 Site : ${SITE}
 Téléphone : +261 33 71 063 34 (aussi +261 32 47 041 43) — WhatsApp et appels
@@ -55,7 +55,7 @@ Langues : français, malgache
 
 ## Conditions
 - Imprimantes neuves sous carton, SAV et diagnostic par téléphone gratuit.
-- Livraison + installation GRATUITES à Antananarivo (branchement, Wi-Fi, pilotes, premier test).
+- Livraison dans toute l'île, avec des frais selon le lieu (indiqués sur le devis).
 - Livraison en province par taxi-brousse ou avion : frais selon ville et poids, indiqués sur le devis.
 - Paiement : espèces à la livraison, virement, Mobile Money (MVola, Orange Money). Aucun paiement en ligne.
 - Devis proforma PDF gratuit : ${SITE}/#devis

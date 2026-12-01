@@ -393,7 +393,8 @@ export class PDFGenerator {
     this.ink(pdf, BRAND);
     pdf.setFont('helvetica', 'bold');
     pdf.setFontSize(10);
-    const price = invoiceData.deliveryPrice === 0 ? 'Gratuite' : `${formatPrice(invoiceData.deliveryPrice)} MGA`;
+    // 01/12/2026 (Andry) : la livraison n'est plus gratuite nulle part ; 0 = pas encore calculée
+    const price = invoiceData.deliveryPrice === 0 ? 'À confirmer' : `${formatPrice(invoiceData.deliveryPrice)} MGA`;
     pdf.text(price, RIGHT - 5, y + 10, { align: 'right' });
 
     return y + h + 8;
@@ -409,7 +410,6 @@ export class PDFGenerator {
 
     const conditions = [
       'Facture proforma valable 30 jours',
-      'Installation gratuite à Antananarivo',
       // « Garantie constructeur applicable » retiré le 01/12/2026 (Andry) : les imprimantes avec kit ne sont pas garanties
     ];
     this.ink(pdf, [90, 96, 102]);
@@ -437,7 +437,7 @@ export class PDFGenerator {
     pdf.text(`${formatPrice(invoiceData.subtotal)} MGA`, valX, y + 4, { align: 'right' });
 
     pdf.text('Livraison', labelX, y + 11);
-    const deliv = invoiceData.deliveryPrice === 0 ? 'Gratuite' : `${formatPrice(invoiceData.deliveryPrice)} MGA`;
+    const deliv = invoiceData.deliveryPrice === 0 ? 'À confirmer' : `${formatPrice(invoiceData.deliveryPrice)} MGA`;
     pdf.text(deliv, valX, y + 11, { align: 'right' });
 
     this.stroke(pdf, BORDER);

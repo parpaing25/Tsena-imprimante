@@ -33,14 +33,8 @@ export const AIDE_FAQ: EntreeAide[] = [
   {
     cle: "livraison",
     question: "Livrez-vous ? À quel prix ?",
-    fr: "Livraison + installation GRATUITE à Tana Ville. Livraison en province possible (frais et délai selon la ville, indiqués sur le devis avant validation).",
-    mg: "Livraison + installation MAIMAIM-POANA ao Tana Ville. Azo atao ny livraison any amin'ny faritra (ny saran-dalana sy ny fotoana dia arakaraka ny tanàna, hita ao amin'ny devis).",
-  },
-  {
-    cle: "installation",
-    question: "Qui installe l'imprimante ?",
-    fr: "À Tana Ville, nous livrons ET nous installons gratuitement : branchement, Wi-Fi, pilotes sur votre ordinateur ou votre téléphone, premier test d'impression.",
-    mg: "Ao Tana Ville dia manatitra sy manao installation maimaim-poana izahay : fampidirana, WiFi, pilote amin'ny ordinateur na finday, test impression voalohany.",
+    fr: "La livraison a des frais, y compris à Tana Ville (selon le quartier). Livraison en province possible (frais et délai selon la ville). Les frais sont indiqués sur le devis avant validation.",
+    mg: "Misy saran-dalana ny livraison, na ao Tana Ville aza. Azo atao ny livraison any amin'ny faritra (ny saran-dalana sy ny fotoana dia arakaraka ny tanàna, hita ao amin'ny devis).",
   },
   {
     cle: "consommables",
@@ -57,8 +51,8 @@ export const AIDE_FAQ: EntreeAide[] = [
   {
     cle: "adresse",
     question: "Où êtes-vous ? Peut-on venir voir un modèle ?",
-    fr: "Nous livrons et installons gratuitement à Tana Ville : nous venons chez vous. Pour un retrait ou pour voir le modèle, écrivez-nous, on vous indique où et quand.",
-    mg: "Manatitra sy manao installation maimaim-poana ao Tana Ville izahay : tonga any aminao. Raha te haka na hijery ny modely ianao, soraty anay, lazainay anao ny toerana sy ny fotoana.",
+    fr: "Nous livrons à Tana Ville (frais selon le quartier). Pour un retrait ou pour voir le modèle, écrivez-nous, on vous indique où et quand.",
+    mg: "Manatitra ao Tana Ville izahay (misy saran-dalana). Raha te haka na hijery ny modely ianao, soraty anay, lazainay anao ny toerana sy ny fotoana.",
   },
   {
     cle: "devis",

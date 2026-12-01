@@ -128,8 +128,6 @@ const ArticleDetail = () => {
           <ul>
             <li>🖨️ Canon MAXIFY GX7020 : <strong>Disponible dès février 2025</strong></li>
             <li>📦 HP Smart Tank 7602 : <strong>Pré-commandes ouvertes maintenant !</strong></li>
-            <li>🚚 <strong>Livraison gratuite</strong> à Antananarivo et environs</li>
-            <li>🎓 <strong>Formation gratuite</strong> incluse pour maîtriser toutes les fonctionnalités</li>
             <li>🔧 <strong>Support technique</strong> 1 an gratuit</li>
           </ul>
         </div>
@@ -341,7 +339,7 @@ const ArticleDetail = () => {
         
         <div style="background: #f59e0b; color: white; padding: 15px; border-radius: 8px; text-align: center; margin: 20px 0;">
           <p><strong>🛒 Prêt à vous lancer dans l'impression mobile ?</strong></p>
-          <p>📞 <strong>033 71 063 34</strong> | Configuration gratuite à domicile !</p>
+          <p>📞 <strong>033 71 063 34</strong></p>
         </div>
       `
     },

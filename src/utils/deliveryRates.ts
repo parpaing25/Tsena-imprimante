@@ -17,7 +17,7 @@ export const deliveryRates: DeliveryRate[] = [
     planeRate: 40000, // Minimum
     taxiBrousseRate: 0, // Local
     rapidServiceBaseRate: 0, // Local
-    estimatedDays: "Installation gratuite le jour même"
+    estimatedDays: "24 à 48 h selon disponibilité"
   },
   {
     region: "Antsirabe",

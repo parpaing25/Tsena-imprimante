@@ -57,7 +57,6 @@ const Terms = () => {
                 <ul className="space-y-2 text-muted-foreground">
                   <li>• Vente d'imprimantes neuves de marques Canon, HP, Epson, Brother</li>
                   <li>• Livraison dans toute l'île de Madagascar</li>
-                  <li>• Installation et formation gratuite à Antananarivo</li>
                   <li>• Support technique et service après-vente</li>
                   <li>• Vente de consommables et accessoires</li>
                 </ul>
@@ -89,7 +88,7 @@ const Terms = () => {
 
             <Card>
               <CardHeader>
-                <h2 className="text-xl font-semibold leading-none tracking-tight">3. Livraison et Installation</h2>
+                <h2 className="text-xl font-semibold leading-none tracking-tight">3. Livraison</h2>
               </CardHeader>
               <CardContent className="space-y-4">
                 <h4 className="font-semibold">Délais de Livraison</h4>
@@ -102,17 +101,11 @@ const Terms = () => {
                 
                 <h4 className="font-semibold mt-6">Frais de Livraison</h4>
                 <ul className="space-y-2 text-muted-foreground">
-                  <li>• Gratuite sur Antananarivo et environs</li>
+                  <li>• Antananarivo et environs : frais selon le quartier</li>
                   <li>• Autres régions : selon barème distance/poids</li>
                   <li>• Frais communiqués avant validation commande</li>
                 </ul>
                 
-                <h4 className="font-semibold mt-6">Installation</h4>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li>• Gratuite à domicile sur Antananarivo</li>
-                  <li>• Inclut : déballage, branchement, configuration, formation</li>
-                  <li>• Autres régions : support téléphonique gratuit</li>
-                </ul>
               </CardContent>
             </Card>
 

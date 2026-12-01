@@ -348,21 +348,16 @@ const ContactSection = () => {
 
                     <div className="space-y-3 text-sm">
                       <div className="bg-success/10 p-3 rounded-lg">
-                        <div className="font-medium text-success mb-1">🚚 Livraison gratuite</div>
-                        <div className="text-muted-foreground">Antananarivo et environs</div>
-                      </div>
-
-                      <div className="bg-primary/10 p-3 rounded-lg">
-                        <div className="font-medium text-primary mb-1">🔧 Installation gratuite</div>
-                        <div className="text-muted-foreground">Antananarivo uniquement</div>
+                        <div className="font-medium text-success mb-1">🚚 Livraison à Antananarivo</div>
+                        <div className="text-muted-foreground">Et environs : frais selon le quartier, indiqués sur le devis</div>
                       </div>
 
                       <div className="bg-accent/10 p-3 rounded-lg">
-                        <div className="font-medium text-accent-foreground mb-1">📦 Autres régions</div>
+                        <div className="font-medium text-accent mb-1">📦 Autres régions</div>
                         <div className="text-muted-foreground text-xs">
                           • Livraison par transporteur<br />
-                          • Support téléphonique gratuit<br />
-                          • Installation à distance possible
+                          • Frais selon la ville et le poids, indiqués sur le devis<br />
+                          • Support téléphonique gratuit
                         </div>
                       </div>
                     </div>
@@ -391,8 +386,8 @@ const ContactSection = () => {
                       <div className="text-muted-foreground">Espèces, virement, Mobile Money</div>
                     </div>
                     <div className="border-l-2 border-accent pl-3">
-                      <div className="font-medium text-accent">Installation ?</div>
-                      <div className="text-muted-foreground">Gratuite à Tana, avec un premier test d'impression</div>
+                      <div className="font-medium text-accent">Frais de livraison ?</div>
+                      <div className="text-muted-foreground">Selon le lieu, indiqués sur le devis</div>
                     </div>
                   </div>
                   <Button asChild variant="outline" className="w-full mt-4" size="sm">

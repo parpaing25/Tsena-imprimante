@@ -72,7 +72,7 @@ const Privacy = () => {
                 </p>
                 <ul className="space-y-2 text-muted-foreground">
                   <li>• Traiter vos commandes et demandes de devis</li>
-                  <li>• Organiser la livraison et l'installation</li>
+                  <li>• Organiser la livraison</li>
                   <li>• Fournir le support technique et le SAV</li>
                   <li>• Vous informer sur nos nouveaux produits (avec votre accord)</li>
                   <li>• Améliorer nos services</li>

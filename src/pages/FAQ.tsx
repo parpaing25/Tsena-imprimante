@@ -14,9 +14,8 @@ const FAQ_JSONLD = {
   mainEntity: [
     { "@type": "Question", name: "Comment passer commande ?", acceptedAnswer: { "@type": "Answer", text: "Sur le site via le bouton Acheter, par téléphone au 033 71 063 34, par WhatsApp ou Facebook Messenger. Chaque commande est confirmée par un appel." } },
     { "@type": "Question", name: "Quels sont les modes de paiement ?", acceptedAnswer: { "@type": "Answer", text: "Espèces à la livraison ou au retrait, virement bancaire, Mobile Money (MVola, Orange Money). Aucun paiement n'est demandé en ligne." } },
-    { "@type": "Question", name: "Y a-t-il des frais de livraison ?", acceptedAnswer: { "@type": "Answer", text: "Livraison et installation gratuites à Antananarivo. En province, frais selon la ville et le poids (taxi-brousse ou avion), indiqués sur le devis avant validation." } },
+    { "@type": "Question", name: "Y a-t-il des frais de livraison ?", acceptedAnswer: { "@type": "Answer", text: "Oui, partout. À Antananarivo, selon le quartier ; en province, selon la ville et le poids (taxi-brousse ou avion). Les frais sont indiqués sur le devis avant validation." } },
     { "@type": "Question", name: "Quels sont les délais de livraison ?", acceptedAnswer: { "@type": "Answer", text: "Antananarivo : 24 à 48 h selon disponibilité. Antsirabe : 2 à 3 jours. Autres régions : 3 à 7 jours." } },
-    { "@type": "Question", name: "L'installation est-elle comprise ?", acceptedAnswer: { "@type": "Answer", text: "Oui, gratuite à Antananarivo : branchement, Wi-Fi, pilotes sur ordinateur ou téléphone, premier test d'impression. Ailleurs, assistance téléphonique gratuite." } },
     { "@type": "Question", name: "Vendez-vous les encres et consommables ?", acceptedAnswer: { "@type": "Answer", text: "Oui : bouteilles, cartouches et toners pour les imprimantes vendues. Indiquez le modèle, nous donnons la référence et le prix." } },
     { "@type": "Question", name: "Jet d'encre, laser ou réservoir : que choisir ?", acceptedAnswer: { "@type": "Answer", text: "Jet d'encre pour de petits volumes couleur ; laser pour le noir et blanc rapide et les gros volumes ; réservoir (Canon série G, Epson EcoTank) pour la couleur au coût par page le plus bas." } },
   ],
@@ -35,7 +34,7 @@ const FAQ = () => {
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>FAQ - Questions Fréquentes | Tsena Imprimante Madagascar</title>
-        <meta name="description" content="Réponses aux questions fréquentes sur l'achat, la livraison, l'installation et le SAV d'imprimantes Canon, HP, Epson à Madagascar." />
+        <meta name="description" content="Réponses aux questions fréquentes sur l'achat, la livraison et le SAV d'imprimantes Canon, HP, Epson à Madagascar." />
         <link rel="canonical" href="https://tsenaimprimante.fonenako.mg/faq" />
         <script type="application/ld+json">{JSON.stringify(FAQ_JSONLD)}</script>
       </Helmet>
@@ -89,8 +88,8 @@ const FAQ = () => {
                         <div>
                           <h4 className="font-semibold mb-2">Y a-t-il des frais de livraison ?</h4>
                           <p className="text-muted-foreground">
-                            La livraison est gratuite à Antananarivo. Pour les autres régions,
-                            les frais varient selon la distance. Contactez-nous pour un devis précis.
+                            Oui, y compris à Antananarivo : les frais dépendent du lieu (et du poids pour
+                            la province). Ils sont indiqués sur le devis et confirmés avant la commande.
                           </p>
                         </div>
                       </div>
@@ -104,7 +103,7 @@ const FAQ = () => {
                     <AccordionTrigger className="px-6 py-4 hover:no-underline">
                       <div className="flex items-center gap-3">
                         <Truck className="h-5 w-5 text-primary" />
-                        <span className="text-lg font-semibold">Livraison & Installation</span>
+                        <span className="text-lg font-semibold">Livraison</span>
                       </div>
                     </AccordionTrigger>
                     <AccordionContent className="px-6 pb-4">
@@ -116,14 +115,6 @@ const FAQ = () => {
                             • Antsirabe : 2-3 jours<br/>
                             • Autres régions : 3-7 jours selon la localisation<br/>
                             Les délais peuvent varier selon le stock disponible.
-                          </p>
-                        </div>
-                        <div>
-                          <h4 className="font-semibold mb-2">Installation et configuration</h4>
-                          <p className="text-muted-foreground">
-                            Installation gratuite sur Antananarivo ! Nous configurons votre imprimante,
-                            installons les drivers, et vous formons à son utilisation.
-                            Pour les autres régions, support téléphonique gratuit.
                           </p>
                         </div>
                         <div>

@@ -35,8 +35,8 @@ const SectionFallback = ({ id, className = "" }: { id?: string; className?: stri
  */
 
 const AVANTAGES = [
-  { icone: Truck, couleur: "text-primary", titre: "Livraison", detail: "province", texte: "Nous livrons dans toute l'île, par taxi-brousse ou par avion." },
-  { icone: ShieldCheck, couleur: "text-success", titre: "Installation", detail: "gratuite", texte: "À Tana : branchement, Wi-Fi, pilotes et premier test d'impression." },
+  { icone: Truck, couleur: "text-primary", titre: "Livraison", detail: "toute l'île", texte: "À Tana, en taxi-brousse ou par avion : frais indiqués sur le devis." },
+  { icone: ShieldCheck, couleur: "text-success", titre: "Paiement", detail: "à la livraison", texte: "Aucun paiement en ligne : espèces à la livraison, virement ou Mobile Money." },
   { icone: Wrench, couleur: "text-accent", titre: "SAV &", detail: "dépannage", texte: "Neuf sous carton, diagnostic téléphonique gratuit." },
   { icone: Printer, couleur: "text-muted-foreground", titre: "Canon HP", detail: "Epson", texte: "Les trois marques que nous savons dépanner et approvisionner en encre." },
 ];
@@ -76,9 +76,9 @@ const Index = () => {
     <div className="min-h-screen">
       <Helmet>
         <title>Tsena Imprimante Madagascar - Canon, HP, Epson | Livraison Province</title>
-        <meta name="description" content="Imprimantes Canon, HP, Epson neuves à Madagascar : jet d'encre, laser, réservoir d'encre. Prix en ariary, livraison province, installation gratuite à Tana. Devis gratuit ☎ 033 71 063 34." />
+        <meta name="description" content="Imprimantes Canon, HP, Epson neuves à Madagascar : jet d'encre, laser, réservoir d'encre. Prix en ariary, livraison dans toute l'île. Devis gratuit ☎ 033 71 063 34." />
         <meta property="og:title" content="Tsena Imprimante Madagascar — imprimantes Canon, HP, Epson" />
-        <meta property="og:description" content="Prix en ariary, livraison province, installation gratuite à Tana. Devis gratuit ☎ 033 71 063 34." />
+        <meta property="og:description" content="Prix en ariary, livraison dans toute l'île. Devis gratuit ☎ 033 71 063 34." />
         <meta property="og:url" content="https://tsenaimprimante.fonenako.mg/" />
         <link rel="canonical" href="https://tsenaimprimante.fonenako.mg/" />
       </Helmet>
@@ -105,7 +105,7 @@ const Index = () => {
             <div className="hidden sm:block">
               <div className="mb-10 text-center">
                 <h2 className="mb-3 text-3xl font-bold text-primary">Pourquoi choisir Tsena Imprimante ?</h2>
-                <p className="text-lg text-muted-foreground">Neuf sous carton, installé chez vous.</p>
+                <p className="text-lg text-muted-foreground">Neuf sous carton, livré chez vous.</p>
               </div>
               <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
                 {AVANTAGES.map((a) => (

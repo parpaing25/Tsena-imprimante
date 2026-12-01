@@ -100,7 +100,7 @@ const HeroSection = () => {
             </div>
 
             <ul className="mt-3.5 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2">
-              {["Neuf sous carton", "Installation gratuite à Tana", "Livraison province"].map((p) => (
+              {["Neuf sous carton", "Livraison dans toute l'île", "Devis PDF gratuit"].map((p) => (
                 <li
                   key={p}
                   className="rounded-full bg-white/15 px-2.5 py-1 text-[11.5px] font-semibold text-white sm:px-3 sm:py-1.5 sm:text-sm"

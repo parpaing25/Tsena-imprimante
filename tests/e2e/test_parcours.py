@@ -205,7 +205,10 @@ def test_devis_pdf_genere(page_mobile, base_url):
     assert dl.value.suggested_filename.endswith(".pdf")
     # Andry, 01/12/2026 : les imprimantes avec kit ne sont pas garanties, le devis ne promet rien
     with open(dl.value.path(), "rb") as fichier:
-        assert b"Garantie constructeur" not in fichier.read()
+        pdf = fichier.read()
+    assert b"Garantie constructeur" not in pdf
+    # Andry, 01/12/2026 : plus de livraison gratuite ni d'installation, la livraison a des frais partout
+    assert b"Installation gratuite" not in pdf and b"Gratuite" not in pdf
     assert "MGA MGA" not in dv.inner_text(), "double devise corrigee"
 
 

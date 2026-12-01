@@ -51,7 +51,7 @@ const ProductPage = () => {
   const image = `${SITE}${product.imageUrl}`;
   const aDeuxPrix = Boolean(product.priceMax && product.priceMax !== product.priceMin);
   const titre = `${product.name} — ${formatPrice(product.priceMin)}${aDeuxPrix ? " à " + formatPrice(product.priceMax!) : ""} | Tsena Imprimante`;
-  const description = tronquer(`${product.name} neuve à Madagascar : ${TYPE_LABEL[product.type].toLowerCase()}${product.hasWifi ? ", Wi-Fi" : ""}${product.isMultifunction ? ", impression copie scan" : ""}. ${formatPrice(product.priceMin)}${aDeuxPrix ? " sans kit, " + formatPrice(product.priceMax!) + " avec kit" : ""}. Livraison province, installation gratuite à Tana.`);
+  const description = tronquer(`${product.name} neuve à Madagascar : ${TYPE_LABEL[product.type].toLowerCase()}${product.hasWifi ? ", Wi-Fi" : ""}${product.isMultifunction ? ", impression copie scan" : ""}. ${formatPrice(product.priceMin)}${aDeuxPrix ? " sans kit, " + formatPrice(product.priceMax!) + " avec kit" : ""}. Livraison dans toute l'île.`);
 
   const jsonld = [
     {
@@ -189,7 +189,7 @@ const ProductPage = () => {
             </Card>
 
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-              <li className="flex items-start gap-2"><Truck className="h-4 w-4 text-success mt-0.5" aria-hidden="true" />Livraison et installation gratuites à Antananarivo</li>
+              <li className="flex items-start gap-2"><Truck className="h-4 w-4 text-success mt-0.5" aria-hidden="true" />Livraison à Antananarivo : frais selon le quartier, indiqués sur le devis</li>
               <li className="flex items-start gap-2"><Truck className="h-4 w-4 text-success mt-0.5" aria-hidden="true" />Livraison en province (taxi-brousse ou avion)</li>
               <li className="flex items-start gap-2"><ShieldCheck className="h-4 w-4 text-success mt-0.5" aria-hidden="true" />Neuve sous carton, SAV</li>
               <li className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-success mt-0.5" aria-hidden="true" />Aucun paiement en ligne : nous vous appelons pour confirmer</li>

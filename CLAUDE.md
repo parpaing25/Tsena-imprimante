@@ -51,6 +51,12 @@ pré-rend toutes les routes. `README.md` fait foi pour tout ce qui n'est pas ici
   Le bot (`../bot-imprimante`, portier `securite.PROMESSE_GARANTIE`) et l'éditeur du jour
   (`../publications-30j`, `atelier_tsena.INTERDITS`) refusent eux aussi toute garantie.
   *La FA-2026-0151 (Canon TS3640, kit inclus) affichait « Garantie constructeur applicable ».*
+- 🔴 **Plus de livraison gratuite, plus d'installation** (Andry, 01/12/2026 : « on ne fait plus, pour les
+  livraisons il y aura des frais »). La livraison a des frais PARTOUT, Tana comprise : les textes disent
+  « frais selon le lieu, indiqués sur le devis », sans aucun montant écrit. Le calculateur du devis
+  (`src/utils/deliveryRates.ts`, Tana 5 000 à 12 000 Ar par imprimante selon la distance) comptait déjà
+  ces frais ; ses tarifs n'ont pas été confirmés par Andry. Plus d'installation, de formation ni de
+  configuration à domicile. Contrôle : `grep -rli "livraison gratuite\|installation gratuite\|maimaim" dist` = rien.
 - 🔴 **Signature d'Andry** (case « Signer la facture », cochée par défaut) : le PNG vit sur le serveur
   HORS du site (`<home>/.tsena-secrets/signature.png`, posé par `console_admin.py --poser-signature`
   depuis `~/.oti-secrets/signature-andry-transparente.png`), servi par `admin.php?action=signature` aux

@@ -71,7 +71,7 @@ const Footer = () => {
                 </li>
                 <li className="flex items-center gap-2 py-1">
                   <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  Installation gratuite Tana
+                  Devis proforma en PDF
                 </li>
                 <li><Link to="/conseils" className="inline-block py-1 transition-colors hover:text-accent-light">Conseils d'achat</Link></li>
                 <li><Link to="/aide" className="inline-block py-1 transition-colors hover:text-accent-light">Aide &amp; dépannage</Link></li>
