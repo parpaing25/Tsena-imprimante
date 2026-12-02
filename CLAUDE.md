@@ -57,6 +57,12 @@ pré-rend toutes les routes. `README.md` fait foi pour tout ce qui n'est pas ici
   (`src/utils/deliveryRates.ts`, Tana 5 000 à 12 000 Ar par imprimante selon la distance) comptait déjà
   ces frais ; ses tarifs n'ont pas été confirmés par Andry. Plus d'installation, de formation ni de
   configuration à domicile. Contrôle : `grep -rli "livraison gratuite\|installation gratuite\|maimaim" dist` = rien.
+  Le bot Messenger (`../bot-imprimante`, portier `securite.PROMESSE_LIVRAISON_GRATUITE`, bible, 72 publications
+  en file corrigées), l'éditeur du jour (`../publications-30j` : bandeau de chaque carte, carte de fin des
+  reels astuces, `atelier_tsena.INTERDITS`, garde `CARTE_FIN_CORRIGEE` sur les vidéos montées avant le 02/12)
+  et le bot Telegram suivent. *Le texte était corrigé partout, mais le bandeau des cartes et la carte de fin
+  des reels portaient encore « Livraison + installation gratuites à Tana » : chercher aussi dans les gabarits
+  d'images et les médias déjà fabriqués.*
 - 🔴 **Signature d'Andry** (case « Signer la facture », cochée par défaut) : le PNG vit sur le serveur
   HORS du site (`<home>/.tsena-secrets/signature.png`, posé par `console_admin.py --poser-signature`
   depuis `~/.oti-secrets/signature-andry-transparente.png`), servi par `admin.php?action=signature` aux
